@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Agentic inference lab · QCon AI New York</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="../index.html#10" aria-label="Agentic API presentation">
+        <img src="agentic-api-logo.png" alt="Agentic API" width="135" height="62">
+      </a>
+      <a class="back" href="../index.html#10">Back to slides</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <p class="event">QCon AI New York</p>
+      <h1>Agentic inference lab</h1>
+      <p class="lead">Run a synthetic checkout lookup and follow the tool result into the next model call.</p>
+    </div>
+
+    <section id="local-setup" class="local-setup" aria-labelledby="local-setup-title">
+      <h2 id="local-setup-title">Run the lab locally</h2>
+      <p>Connect to Agentic API 0.11.0 and a tool-capable vLLM model on your machine. The download includes the Python bridge, setup instructions, slides, and both recorded demos.</p>
+      <p class="setup-links"><a href="qcon-attendee-lab.zip" download>Download the lab ZIP</a><a href="README.md">Local setup instructions</a></p>
+    </section>
+
+    <form id="lab-form" class="setup">
+      <div class="choices">
+        <fieldset id="checkout-options">
+          <legend>Checkout</legend>
+          <div class="segments">
+            <label><input type="radio" name="checkout" value="standard" checked><span>$125.50</span></label>
+            <label><input type="radio" name="checkout" value="small"><span>$0.75</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="mode-options" aria-describedby="mode-help">
+          <legend>Carry context with</legend>
+          <div class="segments">
+            <label><input type="radio" name="mode" value="stored" checked><span>Saved response</span></label>
+            <label><input type="radio" name="mode" value="replay"><span>Client replay</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="mode-help" id="mode-help">Send the previous response ID with the lookup result.</p>
+    </form>
+    <div class="runbar">
+      <div id="run-status" class="status" data-state="local" role="status" aria-live="polite" aria-atomic="true">Live actions require the local Python bridge.</div>
+      <div class="actions">
+        <button id="start" type="submit" form="lab-form" class="action primary" disabled>Ask model for lookup</button>
+        <button id="continue" type="button" class="action" disabled>Send tool result</button>
+        <button id="reset" type="button" class="action subtle" hidden>Reset</button>
+        <button id="check" type="button" class="action" hidden>Check server</button>
+      </div>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section class="evidence" aria-label="Request evidence" id="evidence" aria-busy="false">
+      <article class="lane harness" aria-labelledby="client-label">
+        <h2 id="client-label">Harness client</h2>
+        <p class="placeholder" id="client-placeholder">Client request and tool result.</p>
+        <pre id="client-code" aria-label="Harness client excerpt" tabindex="0" hidden><code></code></pre>
+      </article>
+      <article class="lane" aria-labelledby="gateway-label">
+        <h2 id="gateway-label">Agentic API</h2>
+        <p class="placeholder" id="gateway-placeholder">Response state and output items.</p>
+        <pre id="gateway-code" aria-label="Agentic API excerpt" tabindex="0" hidden><code></code></pre>
+      </article>
+      <article class="lane engine" aria-labelledby="engine-label">
+        <h2 id="engine-label">vLLM engine</h2>
+        <p class="placeholder" id="engine-placeholder">Model execution evidence.</p>
+        <pre id="engine-code" aria-label="vLLM engine excerpt" tabindex="0" hidden><code></code></pre>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
