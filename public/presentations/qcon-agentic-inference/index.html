@@ -49,6 +49,70 @@ footer .counter{margin:0 7px 0 0;white-space:nowrap}
 @media(max-width:680px){main{justify-content:flex-start}header{min-height:58px}header img{width:80px;height:34px}header .event{font-size:10px}.qgrid,.trace-layout{grid-template-columns:1fr}.eyebrow{margin-bottom:12px}footer{grid-template-columns:auto minmax(0,1fr) auto auto;padding:8px 3vw}footer select{max-width:100%}#notes,#fullscreen{grid-row:2}#notes{grid-column:2}#fullscreen{grid-column:3/5}footer button{padding:6px 8px}.hero .qgrid{gap:8px}.hero .qtile{padding:10px 15px}.hero .qtile h3{margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){.progress{transition:none}}
 
+#slide.freedom-slide {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto minmax(min-content, 1fr);
+  justify-content: stretch;
+  overflow: hidden;
+}
+.freedom-flag {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: .22;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 84%, transparent);
+}
+.freedom-flag canvas {
+  display: block;
+  width: 98%;
+  height: 100%;
+  object-fit: contain;
+}
+.freedom-statement {
+  grid-row: 2;
+}
+.freedom-statement h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(42px, 7.3vw, 116px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+.freedom-statement h1 span {
+  padding-inline: .08em;
+  background: var(--brand-blue);
+  color: var(--text);
+}
+.freedom-statement::after {
+  content: "";
+  display: block;
+  width: clamp(70px, 9vw, 150px);
+  height: 6px;
+  margin-top: clamp(24px, 3vw, 36px);
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--brand-blue) 0 55%, var(--brand-gold) 55%);
+}
+.freedom-closing {
+  grid-row: 3;
+  align-self: end;
+  justify-self: start;
+  margin: clamp(20px, 5vh, 44px) 0 0;
+  padding: .44em .62em;
+  border-inline-start: 5px solid var(--text);
+  background: var(--brand-gold);
+  color: var(--text);
+  font-size: clamp(21px, 3vw, 43px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+
 body:has(#slide.cover-slide) > header { display: none; }
 #slide.cover-slide {
   display: grid;
@@ -262,6 +326,17 @@ body:has(#slide.cover-slide) > header { display: none; }
       [
         "QCon"
       ]
+    ],
+    [
+      "",
+      "Open source is freedom",
+      "",
+      {
+        "freedom": true,
+        "foot": "I want you to own your AI"
+      },
+      "I’m American, and this is my flag. I want people in every country to be able to own their AI and shape their own destiny. That’s why open source matters to me. It gives people the freedom to understand how their AI works, change it, and decide how to run it.",
+      0.5
     ],
     [
       "01 / HOW THE STACK WORKS",
@@ -879,6 +954,99 @@ function showTrace(target){
  $('trace-content').innerHTML=consoleBox(label,typeof body==='string'?body:JSON.stringify(body,null,2))+cards([['WHAT THIS SHOWS',description]]);
  document.querySelectorAll('[data-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
 }
+// Reuse the AIE flag artwork and wave, moving the cloth in strips from hoist to fly.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let flagTexture;
+let flagFrame;
+let flagStart;
+
+function makeFlagTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1900;
+  canvas.height = 1000;
+  const context = canvas.getContext('2d');
+  const stripe = canvas.height / 13;
+  const canton = canvas.width * .4;
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = '#b22234';
+  for (let row = 0; row < 13; row += 2) {
+    context.fillRect(0, row * stripe, canvas.width, stripe);
+  }
+  context.fillStyle = '#234b93';
+  context.fillRect(0, 0, canton, 7 * stripe);
+  context.fillStyle = '#fff';
+  for (let row = 0; row < 9; row++) {
+    const staggered = row % 2 !== 0;
+    for (let col = 0; col < (staggered ? 5 : 6); col++) {
+      const x = (col + (staggered ? 1 : .5)) * canton / 6;
+      const y = (row + 1) * stripe * .7;
+      context.beginPath();
+      context.moveTo(x, y - 30.8);
+      for (let point = 1; point < 10; point++) {
+        const angle = -Math.PI / 2 + point * Math.PI / 5;
+        const radius = point % 2 ? 11.76 : 30.8;
+        context.lineTo(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius);
+      }
+      context.closePath();
+      context.fill();
+    }
+  }
+  return canvas;
+}
+
+function flagColumn(x, width, t) {
+  const u = x / width;
+  const amplitude = u ** .78;
+  const phase = u * Math.PI * 3.6 - t * 2.7;
+  return {
+    x: 50 + x + Math.sin(phase) * 17 * amplitude,
+    y: 130 + amplitude * (100 * Math.sin(phase) + 25 * Math.sin(u * Math.PI * 2 - t * 1.8)),
+    scale: 1 - .055 * amplitude + .045 * Math.cos(phase) * amplitude,
+    shade: Math.cos(phase - .8)
+  };
+}
+
+function drawFreedomFlag(now) {
+  flagFrame = undefined;
+  const canvas = $('freedom-cloth');
+  if (!canvas) return;
+  flagStart ??= now;
+  const t = reducedMotion.matches ? 1.15 : (now - flagStart) / 3000;
+  const context = canvas.getContext('2d');
+  flagTexture ??= makeFlagTexture();
+  const {width, height} = flagTexture;
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  let left = flagColumn(0, width, t);
+  for (let x = 0; x < width; x += 5) {
+    const columns = Math.min(5, width - x);
+    const right = flagColumn(x + columns, width, t);
+    const stretched = right.x - left.x + .6;
+    const length = height * left.scale;
+    context.drawImage(flagTexture, x, 0, columns, height, left.x, left.y, stretched, length);
+    context.fillStyle = left.shade < 0
+      ? `rgba(0,0,0,${-left.shade * .46})`
+      : `rgba(255,255,255,${left.shade * .16})`;
+    context.fillRect(left.x, left.y, stretched, length);
+    left = right;
+  }
+  if (!reducedMotion.matches && !document.hidden) flagFrame = requestAnimationFrame(drawFreedomFlag);
+}
+
+function stopFreedomFlag() {
+  if (flagFrame !== undefined) cancelAnimationFrame(flagFrame);
+  flagFrame = undefined;
+}
+
+function refreshFreedomFlag() {
+  stopFreedomFlag();
+  flagStart = undefined;
+  if (!document.hidden && $('freedom-cloth')) drawFreedomFlag(performance.now());
+}
+
+reducedMotion.addEventListener('change', refreshFreedomFlag);
+document.addEventListener('visibilitychange', refreshFreedomFlag);
+
 function renderCover(slide, event, title, summary) {
  const lines = title.split('\n');
  const detail = lines.pop();
@@ -897,9 +1065,15 @@ function renderCover(slide, event, title, summary) {
 function render(){
  const [section,title,sub,x]=slides[index], cls=x.hero?' class="hero"':'';
  const slide = $('slide');
+ stopFreedomFlag();
  slide.classList.toggle('cover-slide', Boolean(x.cover));
+ slide.classList.toggle('freedom-slide', Boolean(x.freedom));
  if (x.cover) {
   renderCover(slide, section, title, sub);
+ } else if (x.freedom) {
+  const heading = esc(title).replace(/\S+$/, '<span>$&</span>');
+  slide.innerHTML = `<div class="freedom-flag" aria-hidden="true"><canvas id="freedom-cloth" width="2000" height="1260"></canvas></div><div class="freedom-statement"><h1>${heading}</h1></div><p class="freedom-closing">${esc(x.foot)}</p>`;
+  refreshFreedomFlag();
  } else {
   const heading = x.hero ? title.split('\n').map(line => `<span>${esc(line)}</span>`).join(' ') : esc(title);
   slide.innerHTML='<div'+cls+'><p class="eyebrow">'+esc(section)+'</p><h1>'+heading+'</h1>'+(sub?'<p class="subtitle">'+esc(sub)+'</p>':'')+
