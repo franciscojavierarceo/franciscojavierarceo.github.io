@@ -1,0 +1,341 @@
+{
+  "utc": "2026-12-10T21:10:07.577189+00:00",
+  "model": "Qwen/Qwen3.5-4B",
+  "gateway_version": "agentic-server 0.11.0",
+  "engine_version": "0.29.0",
+  "scope": "Selected exact fields from two actual loopback requests through a temporary Agentic API gateway to the existing DGX Spark vLLM. Only synthetic fixture data are shown.",
+  "runs": [
+    {
+      "verified": {
+        "fixture": "standard",
+        "answer_cents": 12550,
+        "elapsed_s": 2.314,
+        "public_posts": 1,
+        "public_response_id": "resp_01a261ca-c30b-7820-bad9-117007bdb4fb",
+        "public_mcp_item_id": "mcp_a7e02f57326b3bde",
+        "public_mcp_events": {
+          "response.mcp_list_tools.in_progress": 3,
+          "response.mcp_list_tools.completed": 4,
+          "response.mcp_call.in_progress": 7,
+          "response.mcp_call_arguments.delta": 8,
+          "response.mcp_call_arguments.done": 9,
+          "response.mcp_call.completed": 10
+        },
+        "mcp_invocations": 1,
+        "engine_posts": 2,
+        "engine_response_ids": [
+          "resp_acd8e0ea70c805c7",
+          "resp_8c259160d4eccbe1"
+        ],
+        "engine_proposal_name": "mcp__checkout__lookup_checkout",
+        "engine_proposal_call_id": "chatcmpl-tool-8780fc43d168aa63",
+        "engine_replayed_call_id": "call_a7e02f57326b3bde",
+        "engine_tool_result_call_id": "call_a7e02f57326b3bde",
+        "engine_tool_result": "{\"amount_cents\":12550}"
+      },
+      "client_request_excerpt": {
+        "model": "Qwen/Qwen3.5-4B",
+        "store": false,
+        "stream": true,
+        "input": "Use lookup_checkout once to read the synthetic checkout standard. After the result, return only its integer amount_cents. Do not call the tool again."
+      },
+      "client_tool_declaration_excerpt": {
+        "type": "mcp",
+        "server_label": "checkout",
+        "allowed_tools": [
+          "lookup_checkout"
+        ],
+        "require_approval": "never"
+      },
+      "client_mcp_events": [
+        {
+          "type": "response.mcp_list_tools.completed",
+          "sequence_number": 4,
+          "output_index": 0,
+          "item_id": "mcpl_01a261ca-c32a-75a1-97c9-84b5e1fd0110"
+        },
+        {
+          "type": "response.mcp_call.completed",
+          "sequence_number": 10,
+          "output_index": 1,
+          "item_id": "mcp_a7e02f57326b3bde"
+        }
+      ],
+      "client_output_excerpt": [
+        {
+          "type": "mcp_call",
+          "id": "mcp_a7e02f57326b3bde",
+          "server_label": "checkout",
+          "name": "lookup_checkout",
+          "arguments": "{\"checkout_id\": \"standard\"}",
+          "status": "completed",
+          "approval_request_id": null,
+          "output": "{\"amount_cents\":12550}",
+          "error": null
+        },
+        {
+          "type": "message",
+          "id": "msg_b169315f22b1cb89",
+          "role": "assistant",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "12550",
+              "annotations": [],
+              "logprobs": []
+            }
+          ]
+        }
+      ],
+      "engine_first_tool_schema": {
+        "type": "function",
+        "name": "mcp__checkout__lookup_checkout",
+        "description": "Read the amount in cents for an identified synthetic checkout.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "checkout_id": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "small"
+              ]
+            }
+          },
+          "required": [
+            "checkout_id"
+          ],
+          "additionalProperties": false
+        },
+        "strict": false
+      },
+      "engine_first_proposal": {
+        "arguments": "{\"checkout_id\": \"standard\"}",
+        "call_id": "chatcmpl-tool-8780fc43d168aa63",
+        "name": "mcp__checkout__lookup_checkout",
+        "type": "function_call",
+        "id": "fc_be51a003c8bfc854",
+        "async": null,
+        "caller": null,
+        "namespace": null,
+        "status": "completed"
+      },
+      "mcp_call_request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "progressToken": 1
+          },
+          "name": "lookup_checkout",
+          "arguments": {
+            "checkout_id": "standard"
+          }
+        }
+      },
+      "mcp_call_response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"amount_cents\":12550}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "engine_next_input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": "Use lookup_checkout once to read the synthetic checkout standard. After the result, return only its integer amount_cents. Do not call the tool again."
+        },
+        {
+          "type": "function_call",
+          "id": "bdecc0c3d91b7d0e",
+          "call_id": "call_a7e02f57326b3bde",
+          "name": "mcp__checkout__lookup_checkout",
+          "arguments": "{\"checkout_id\": \"standard\"}",
+          "status": "completed"
+        },
+        {
+          "type": "function_call_output",
+          "id": "fc_01a261ca-ca72-73a1-bf42-07b89403fac0",
+          "status": "completed",
+          "call_id": "call_a7e02f57326b3bde",
+          "output": "{\"amount_cents\":12550}"
+        }
+      ]
+    },
+    {
+      "verified": {
+        "fixture": "small",
+        "answer_cents": 75,
+        "elapsed_s": 2.105,
+        "public_posts": 1,
+        "public_response_id": "resp_01a261ca-cc17-77c0-81dc-1bcf03aba382",
+        "public_mcp_item_id": "mcp_9ac1ef853b24cd92",
+        "public_mcp_events": {
+          "response.mcp_list_tools.in_progress": 3,
+          "response.mcp_list_tools.completed": 4,
+          "response.mcp_call.in_progress": 7,
+          "response.mcp_call_arguments.delta": 8,
+          "response.mcp_call_arguments.done": 9,
+          "response.mcp_call.completed": 10
+        },
+        "mcp_invocations": 1,
+        "engine_posts": 2,
+        "engine_response_ids": [
+          "resp_856d77ce113bd613",
+          "resp_921bbf1e842e133b"
+        ],
+        "engine_proposal_name": "mcp__checkout__lookup_checkout",
+        "engine_proposal_call_id": "chatcmpl-tool-9ce27c13f10868e2",
+        "engine_replayed_call_id": "call_9ac1ef853b24cd92",
+        "engine_tool_result_call_id": "call_9ac1ef853b24cd92",
+        "engine_tool_result": "{\"amount_cents\":75}"
+      },
+      "client_request_excerpt": {
+        "model": "Qwen/Qwen3.5-4B",
+        "store": false,
+        "stream": true,
+        "input": "Use lookup_checkout once to read the synthetic checkout small. After the result, return only its integer amount_cents. Do not call the tool again."
+      },
+      "client_tool_declaration_excerpt": {
+        "type": "mcp",
+        "server_label": "checkout",
+        "allowed_tools": [
+          "lookup_checkout"
+        ],
+        "require_approval": "never"
+      },
+      "client_mcp_events": [
+        {
+          "type": "response.mcp_list_tools.completed",
+          "sequence_number": 4,
+          "output_index": 0,
+          "item_id": "mcpl_01a261ca-cc39-7260-82a8-c1ef0d4970bf"
+        },
+        {
+          "type": "response.mcp_call.completed",
+          "sequence_number": 10,
+          "output_index": 1,
+          "item_id": "mcp_9ac1ef853b24cd92"
+        }
+      ],
+      "client_output_excerpt": [
+        {
+          "type": "mcp_call",
+          "id": "mcp_9ac1ef853b24cd92",
+          "server_label": "checkout",
+          "name": "lookup_checkout",
+          "arguments": "{\"checkout_id\": \"small\"}",
+          "status": "completed",
+          "approval_request_id": null,
+          "output": "{\"amount_cents\":75}",
+          "error": null
+        },
+        {
+          "type": "message",
+          "id": "msg_abf52399e942b669",
+          "role": "assistant",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "75",
+              "annotations": [],
+              "logprobs": []
+            }
+          ]
+        }
+      ],
+      "engine_first_tool_schema": {
+        "type": "function",
+        "name": "mcp__checkout__lookup_checkout",
+        "description": "Read the amount in cents for an identified synthetic checkout.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "checkout_id": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "small"
+              ]
+            }
+          },
+          "required": [
+            "checkout_id"
+          ],
+          "additionalProperties": false
+        },
+        "strict": false
+      },
+      "engine_first_proposal": {
+        "arguments": "{\"checkout_id\": \"small\"}",
+        "call_id": "chatcmpl-tool-9ce27c13f10868e2",
+        "name": "mcp__checkout__lookup_checkout",
+        "type": "function_call",
+        "id": "fc_ae6716cc8353a066",
+        "async": null,
+        "caller": null,
+        "namespace": null,
+        "status": "completed"
+      },
+      "mcp_call_request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "progressToken": 1
+          },
+          "name": "lookup_checkout",
+          "arguments": {
+            "checkout_id": "small"
+          }
+        }
+      },
+      "mcp_call_response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"amount_cents\":75}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      "engine_next_input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": "Use lookup_checkout once to read the synthetic checkout small. After the result, return only its integer amount_cents. Do not call the tool again."
+        },
+        {
+          "type": "function_call",
+          "id": "8e8d7126b3f1b28c",
+          "call_id": "call_9ac1ef853b24cd92",
+          "name": "mcp__checkout__lookup_checkout",
+          "arguments": "{\"checkout_id\": \"small\"}",
+          "status": "completed"
+        },
+        {
+          "type": "function_call_output",
+          "id": "fc_01a261ca-d34e-7f11-8ee2-1bb9c222e03d",
+          "status": "completed",
+          "call_id": "call_9ac1ef853b24cd92",
+          "output": "{\"amount_cents\":75}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,26 @@
+const predictionForm = document.querySelector('#prediction-form');
+const predictionFeedback = document.querySelector('#prediction-feedback');
+const recordedAnswer = document.querySelector('#recorded-answer');
+const predictionReasons = {
+  result: 'The result alone would omit the earlier context and the assistant call that its call_id refers to.',
+  replay: 'Correct. Codex replayed earlier items and appended the test result with the same call_id as the assistant call.',
+  pointer: 'This response used store:false. The next request could not recover its history from a saved response ID.',
+  'wrong-id': 'The call_id joins the shell result to the exact assistant call. Changing it would break that link.',
+};
+
+predictionForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const choice = new FormData(predictionForm).get('prediction');
+  if (!Object.hasOwn(predictionReasons, choice)) return;
+  predictionFeedback.textContent = predictionReasons[choice];
+  recordedAnswer.hidden = false;
+});
+
 const form = document.querySelector('#lab-form');
 const statusLine = document.querySelector('#run-status');
 const errorLine = document.querySelector('#error');
 const evidence = document.querySelector('#evidence');
+const roundSummary = document.querySelector('#round-summary');
 const startButton = document.querySelector('#start');
 const continueButton = document.querySelector('#continue');
 const resetButton = document.querySelector('#reset');
@@ -86,6 +105,18 @@ function showEvidence(data) {
   setLane('client', data.client, 'Client request and tool result.');
   setLane('gateway', data.gateway, 'Response state and output items.');
   setLane('engine', data.engine, 'Upstream evidence appears here when the local tap observes this call.');
+  const call = data.gateway.output.find(item => item.type === 'function_call');
+  const result = Array.isArray(data.client.input)
+    ? data.client.input.find(item => item.type === 'function_call_output')
+    : undefined;
+  if (call || result) {
+    const continuation = data.client.previous_response_id
+      ? 'Saved response ID + matching tool result'
+      : 'Earlier input + call + matching tool result';
+    document.querySelector('#round-step').textContent = call ? 'Model requested ' + call.name : continuation;
+    document.querySelector('#round-call-id').textContent = (call || result).call_id;
+    roundSummary.hidden = false;
+  }
 }
 
 async function checkServer() {
@@ -109,7 +140,7 @@ async function checkServer() {
 form.addEventListener('change', () => {
   modeHelp.textContent = form.elements.mode.value === 'stored'
     ? 'Send the previous response ID with the lookup result.'
-    : 'Resend the task and tool call together with the lookup result.';
+    : 'Replay the earlier input and call, then append the matching tool result with store:false.';
 });
 
 form.addEventListener('submit', async event => {
@@ -163,6 +194,7 @@ resetButton.addEventListener('click', () => {
   run = null;
   completed = false;
   needsReset = false;
+  roundSummary.hidden = true;
   setLane('client', null, 'Client request and tool result.');
   setLane('gateway', null, 'Response state and output items.');
   setLane('engine', null, 'Model execution evidence.');
@@ -173,5 +205,8 @@ resetButton.addEventListener('click', () => {
 });
 
 checkButton.addEventListener('click', checkServer);
-if (hasLocalOrigin) checkServer();
+window.addEventListener('hashchange', () => {
+  if (hasLocalOrigin && location.hash === '#live' && !server?.ready && !busy) checkServer();
+});
+if (hasLocalOrigin && location.hash !== '#recorded') checkServer();
 else updateControls();

@@ -35,6 +35,26 @@ main { padding-block: clamp(2rem, 5vw, 4rem) 4rem; }
 h1 { margin: 0; font-size: clamp(2.45rem, 5vw, 4.5rem); line-height: 1.03; letter-spacing: -.055em; }
 .lead { max-width: 58rem; margin: .75rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.65vw, 1.25rem); line-height: 1.45; text-wrap: pretty; }
 
+.lab-nav { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; margin-block-end: 2rem; }
+.lab-nav a, .evidence-links a { color: #0865ad; font-weight: 700; text-underline-offset: .2em; }
+.lab-section { scroll-margin-block-start: 1rem; }
+.lab-section + .lab-section { margin-block-start: 2.75rem; padding-block-start: 2rem; border-block-start: 1px solid var(--border); }
+.lab-section > h2 { margin: 0 0 .45rem; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.025em; }
+.section-intro { max-width: 58rem; margin: 0 0 1rem; color: var(--muted); line-height: 1.48; }
+.recorded-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.recorded-card { min-width: 0; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); }
+.recorded-card h3, .recorded-card legend { margin: 0 0 .42rem; font-size: 1.125rem; }
+.recorded-caption { margin: .4rem 0 .6rem; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+.prediction-choices { display: grid; gap: .25rem; margin: .35rem 0 .75rem; }
+.prediction-choices label { display: flex; align-items: baseline; min-height: 2.5rem; gap: .5rem; padding-block: .35rem; line-height: 1.4; cursor: pointer; }
+.prediction-choices input { flex: 0 0 auto; accent-color: #1873b1; }
+.prediction-feedback:not(:empty) { margin: .8rem 0; padding: .72rem .9rem; border-inline-start: 4px solid var(--blue); background: var(--blue-tint); line-height: 1.45; }
+.recorded-answer { margin-block-start: .85rem; }
+.recorded-answer > p { margin: .35rem 0 .75rem; line-height: 1.45; }
+.replay-grid h4 { margin: 0 0 .4rem; font-size: .9375rem; }
+.evidence-links { margin-block: .9rem 0; font-size: .9375rem; }
+:where(.prediction-choices input, .recorded-card pre):focus-visible { outline: 3px solid #176599; outline-offset: 3px; }
+
 .local-setup { margin-block-end: 1.25rem; padding: .9rem 1.05rem; border-inline-start: 4px solid var(--blue); background: var(--blue-tint); }
 .local-setup h2 { margin: 0; font-size: 1.125rem; }
 .local-setup p { margin: .4rem 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
@@ -82,6 +102,10 @@ legend { margin-block-end: .48rem; padding: 0; font-size: .9375rem; font-weight:
 .action.subtle { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .22em; }
 .error { margin: 0 0 .85rem; padding: .55rem .75rem; border-inline-start: 3px solid var(--error); background: #fff3f1; color: var(--error); font-size: .9375rem; line-height: 1.4; overflow-wrap: anywhere; }
 
+.round-summary { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0 0 1rem; padding: .65rem .85rem; border-inline-start: 3px solid var(--blue); background: var(--blue-tint); }
+.round-summary div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .55rem; min-width: 0; }
+.round-summary dt { font-weight: 700; }
+.round-summary dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 .evidence { display: grid; grid-template-columns: minmax(0, 1.14fr) repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .lane { min-width: 0; min-height: 13rem; border: 1px solid var(--border); border-block-start: 3px solid var(--blue); border-radius: .75rem; background: var(--surface); padding: .95rem 1.05rem; }
 .lane.engine { border-block-start-color: var(--gold); }
@@ -90,6 +114,7 @@ legend { margin-block-end: .48rem; padding: 0; font-size: .9375rem; font-weight:
 pre { max-height: 28rem; margin: 0; padding: .64rem .75rem; overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; border: 1px solid #e0e3e5; border-radius: .45rem; background: #f5f6f7; font: .875rem/1.48 ui-monospace, 'Liberation Mono', Consolas, monospace; overscroll-behavior: contain; }
 
 @media (max-width: 53rem) {
+  .recorded-grid { grid-template-columns: 1fr; }
   .evidence { grid-template-columns: 1fr; gap: .85rem; }
   .lane { min-height: 0; }
 }
