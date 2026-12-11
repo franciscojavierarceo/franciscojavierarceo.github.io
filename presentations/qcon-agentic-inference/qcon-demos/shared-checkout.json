@@ -1,0 +1,187 @@
+{
+  "recorded_at": "2026-12-10T22:10:42.050147+00:00",
+  "model": "Qwen/Qwen3.5-4B",
+  "agentic_api": "agentic-server 0.11.0",
+  "vllm": "0.29.0",
+  "postgresql": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "shared_postgres": {
+    "host": "127.0.0.1",
+    "port": 37243,
+    "database": "postgres"
+  },
+  "gateways": {
+    "A": {
+      "pid": 725897,
+      "port": 36211,
+      "tap_port": 44245
+    },
+    "B": {
+      "pid": 725925,
+      "port": 49963,
+      "tap_port": 35489
+    }
+  },
+  "scope": "Recorded synthetic checkout on one DGX Spark. Two disposable host gateway processes shared PostgreSQL and each relayed directly to the same vLLM service.",
+  "cases": [
+    {
+      "fixture": "standard",
+      "verified_amount_cents": 12550,
+      "gateway_A": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "request_excerpt": {
+          "model": "Qwen/Qwen3.5-4B",
+          "store": true,
+          "input": "Use lookup_checkout once for synthetic checkout standard. After the result, return only its integer amount_cents."
+        },
+        "response_excerpt": {
+          "id": "resp_01a26202-3bc1-70d3-a914-6d0cae6de8d2",
+          "status": "completed",
+          "output": [
+            {
+              "type": "function_call",
+              "id": "fc_828248a210dc02bf",
+              "call_id": "chatcmpl-tool-9ac27bb449d740da",
+              "name": "lookup_checkout",
+              "arguments": "{\"checkout_id\": \"standard\"}",
+              "status": "completed"
+            }
+          ]
+        }
+      },
+      "gateway_B": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "request_excerpt": {
+          "model": "Qwen/Qwen3.5-4B",
+          "store": true,
+          "previous_response_id": "resp_01a26202-3bc1-70d3-a914-6d0cae6de8d2",
+          "input": [
+            {
+              "type": "function_call_output",
+              "call_id": "chatcmpl-tool-9ac27bb449d740da",
+              "output": "{\"amount_cents\":12550}"
+            }
+          ]
+        },
+        "response_excerpt": {
+          "id": "resp_01a26202-4232-7c00-804e-9d2d2d237910",
+          "status": "completed",
+          "final_output_text": "12550"
+        }
+      },
+      "vllm_request_from_gateway_B": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "request_excerpt": {
+          "model": "Qwen/Qwen3.5-4B",
+          "input": [
+            {
+              "type": "message",
+              "role": "user",
+              "content": "Use lookup_checkout once for synthetic checkout standard. After the result, return only its integer amount_cents."
+            },
+            {
+              "type": "function_call",
+              "id": "fc_828248a210dc02bf",
+              "call_id": "chatcmpl-tool-9ac27bb449d740da",
+              "name": "lookup_checkout",
+              "arguments": "{\"checkout_id\": \"standard\"}",
+              "status": "completed"
+            },
+            {
+              "type": "function_call_output",
+              "status": "completed",
+              "call_id": "chatcmpl-tool-9ac27bb449d740da",
+              "output": "{\"amount_cents\":12550}"
+            }
+          ]
+        }
+      },
+      "upstream_response_ids": {
+        "A": "resp_84a3e96ac33ff635",
+        "B": "resp_91a54bffd5514c1c"
+      }
+    },
+    {
+      "fixture": "small",
+      "verified_amount_cents": 75,
+      "gateway_A": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "request_excerpt": {
+          "model": "Qwen/Qwen3.5-4B",
+          "store": true,
+          "input": "Use lookup_checkout once for synthetic checkout small. After the result, return only its integer amount_cents."
+        },
+        "response_excerpt": {
+          "id": "resp_01a26202-43e2-7990-a548-36b0415c8c6d",
+          "status": "completed",
+          "output": [
+            {
+              "type": "function_call",
+              "id": "fc_b0e36781ad8be877",
+              "call_id": "chatcmpl-tool-bac9cc0a91e5114a",
+              "name": "lookup_checkout",
+              "arguments": "{\"checkout_id\": \"small\"}",
+              "status": "completed"
+            }
+          ]
+        }
+      },
+      "gateway_B": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "request_excerpt": {
+          "model": "Qwen/Qwen3.5-4B",
+          "store": true,
+          "previous_response_id": "resp_01a26202-43e2-7990-a548-36b0415c8c6d",
+          "input": [
+            {
+              "type": "function_call_output",
+              "call_id": "chatcmpl-tool-bac9cc0a91e5114a",
+              "output": "{\"amount_cents\":75}"
+            }
+          ]
+        },
+        "response_excerpt": {
+          "id": "resp_01a26202-4a27-7ea1-a6ad-b791c1fa1d4d",
+          "status": "completed",
+          "final_output_text": "75"
+        }
+      },
+      "vllm_request_from_gateway_B": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "request_excerpt": {
+          "model": "Qwen/Qwen3.5-4B",
+          "input": [
+            {
+              "type": "message",
+              "role": "user",
+              "content": "Use lookup_checkout once for synthetic checkout small. After the result, return only its integer amount_cents."
+            },
+            {
+              "type": "function_call",
+              "id": "fc_b0e36781ad8be877",
+              "call_id": "chatcmpl-tool-bac9cc0a91e5114a",
+              "name": "lookup_checkout",
+              "arguments": "{\"checkout_id\": \"small\"}",
+              "status": "completed"
+            },
+            {
+              "type": "function_call_output",
+              "status": "completed",
+              "call_id": "chatcmpl-tool-bac9cc0a91e5114a",
+              "output": "{\"amount_cents\":75}"
+            }
+          ]
+        }
+      },
+      "upstream_response_ids": {
+        "A": "resp_9d83dcf75fd877e4",
+        "B": "resp_9a11c8a054d5a0f6"
+      }
+    }
+  ]
+}

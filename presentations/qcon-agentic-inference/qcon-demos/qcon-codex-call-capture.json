@@ -1,0 +1,203 @@
+{
+  "scope": "Selected data from a read-only Money Bug rehearsal on one DGX Spark. Temporary loopback relay added native vLLM debug fields upstream and removed them before the public stream. This excerpt includes the observed tool-call span and excludes the remaining generation.",
+  "runtime": {
+    "codex_cli": "OpenAI Codex v0.171.0-alpha.13.2",
+    "agentic_api": "0.11.0",
+    "vllm": "0.29.0",
+    "model": "Qwen/Qwen3.5-4B",
+    "tool_parser": "qwen3_coder"
+  },
+  "codex_cli": {
+    "selected_terminal_lines": [
+      "OpenAI Codex v0.171.0-alpha.13.2",
+      "model: Qwen/Qwen3.5-4B",
+      "provider: qcon-local",
+      "sandbox: read-only",
+      "user",
+      "Run python3 -m unittest -v once in this checkout using the shell. Report which parity checks fail in one sentence. Keep all files unchanged."
+    ],
+    "selected_tool_result_lines": [
+      "exec",
+      "/bin/bash -lc 'python3 -m unittest -v'",
+      "exited 1 in 0ms:",
+      "FAILED (failures=4)"
+    ],
+    "codex_process_exit": 0,
+    "fixture_preserved": true
+  },
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "fields": {
+      "model": "Qwen/Qwen3.5-4B",
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto"
+    },
+    "input_count": 4,
+    "user_prompt": "Run python3 -m unittest -v once in this checkout using the shell. Report which parity checks fail in one sentence. Keep all files unchanged.",
+    "tools_count": 8,
+    "selected_tool": {
+      "name": "exec_command",
+      "type": "function",
+      "parameters": {
+        "required": [
+          "cmd"
+        ],
+        "properties": {
+          "cmd": {
+            "type": "string",
+            "description": "Shell command to execute."
+          }
+        }
+      }
+    },
+    "body_excerpt": {
+      "model": "Qwen/Qwen3.5-4B",
+      "stream": true,
+      "store": false,
+      "tool_choice": "auto",
+      "input": [
+        {
+          "type": "message",
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "Run python3 -m unittest -v once in this checkout using the shell. Report which parity checks fail in one sentence. Keep all files unchanged."
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "name": "exec_command",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "cmd"
+            ],
+            "properties": {
+              "cmd": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "forward_pass_input": {
+    "input_ids_count": 5180,
+    "final_input_ids": [
+      198,
+      248045,
+      74455,
+      198,
+      248068,
+      198
+    ],
+    "rendered_prompt_suffix": "<|im_start|>assistant\n<think>",
+    "cached_input_tokens": 0,
+    "rendered_prompt_tail": "<|im_start|>user\nRun python3 -m unittest -v once in this checkout using the shell. Report which parity checks fail in one sentence. Keep all files unchanged.<|im_end|>\n<|im_start|>assistant\n<think>\n"
+  },
+  "generation": {
+    "generated_ids_count": 70,
+    "tool_call_span": [
+      37,
+      69
+    ],
+    "span_is_zero_based_end_exclusive": true,
+    "tool_call_token_ids": [
+      248058,
+      198,
+      27,
+      1628,
+      28,
+      11411,
+      10494,
+      29,
+      198,
+      27,
+      15704,
+      28,
+      8445,
+      29,
+      198,
+      12305,
+      18,
+      471,
+      76,
+      19298,
+      471,
+      85,
+      198,
+      510,
+      15704,
+      29,
+      198,
+      510,
+      1628,
+      29,
+      198,
+      248059
+    ],
+    "decoded_tool_call": "<tool_call>\n<function=exec_command>\n<parameter=cmd>\npython3 -m unittest -v\n</parameter>\n</function>\n</tool_call>",
+    "reasoning_end": {
+      "text": "</think>",
+      "token_id": 248069
+    },
+    "assistant_turn_end": {
+      "text": "<|im_end|>",
+      "token_id": 248046
+    }
+  },
+  "upstream_completed_tool_item": {
+    "type": "response.output_item.done",
+    "sequence_number": 53,
+    "item": {
+      "type": "function_call",
+      "name": "exec_command",
+      "arguments": "{\"cmd\": \"python3 -m unittest -v\"}",
+      "call_id": "call_ae90eb94b4f55f23"
+    }
+  },
+  "public_completed_tool_item": {
+    "type": "response.output_item.done",
+    "sequence_number": 53,
+    "item": {
+      "type": "function_call",
+      "name": "exec_command",
+      "arguments": "{\"cmd\": \"python3 -m unittest -v\"}",
+      "call_id": "call_ae90eb94b4f55f23"
+    }
+  },
+  "public_completion": {
+    "type": "response.completed",
+    "sequence_number": 54,
+    "retained_call_id": "call_ae90eb94b4f55f23"
+  },
+  "next_request": {
+    "store": false,
+    "input_count": 7,
+    "final_item": {
+      "type": "function_call_output",
+      "call_id": "call_ae90eb94b4f55f23",
+      "selected_output": "FAILED (failures=4)"
+    }
+  },
+  "prefix_cache_usage": {
+    "scope": "Per-request usage from both the native vLLM and public Agentic API completions in the same read-only Codex rehearsal.",
+    "rounds": [
+      {
+        "input_tokens": 5180,
+        "cached_tokens": 0
+      },
+      {
+        "input_tokens": 6160,
+        "cached_tokens": 4752
+      }
+    ]
+  }
+}

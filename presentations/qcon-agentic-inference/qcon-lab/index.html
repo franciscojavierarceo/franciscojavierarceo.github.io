@@ -11,10 +11,10 @@
 <body>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="brand" href="../index.html#11" aria-label="Agentic API presentation">
+      <a class="brand" href="../index.html#12" aria-label="Agentic API presentation">
         <img src="agentic-api-logo.png" alt="Agentic API" width="135" height="62">
       </a>
-      <a class="back" href="../index.html#11">Back to slides</a>
+      <a class="back" href="../index.html#12">Back to slides</a>
     </div>
   </header>
 
@@ -22,61 +22,134 @@
     <div class="intro">
       <p class="event">QCon AI New York</p>
       <h1>Agentic inference lab</h1>
-      <p class="lead">Run a synthetic checkout lookup and follow the tool result into the next model call.</p>
+      <p class="lead">Run a synthetic checkout lookup, then compare what Codex sent after a tool ran.</p>
     </div>
 
-    <section id="local-setup" class="local-setup" aria-labelledby="local-setup-title">
-      <h2 id="local-setup-title">Run the lab locally</h2>
-      <p>Connect to Agentic API 0.11.0 and a tool-capable vLLM model on your machine. The download includes the Python bridge, setup instructions, slides, and both recorded demos.</p>
-      <p class="setup-links"><a href="qcon-attendee-lab.zip" download>Download the lab ZIP</a><a href="README.md">Local setup instructions</a></p>
+    <nav class="lab-nav" aria-label="Lab options">
+      <a href="#live">Live checkout lab</a>
+      <a href="#recorded">Recorded exercise</a>
+    </nav>
+
+    <section id="live" class="lab-section" aria-labelledby="live-title">
+      <h2 id="live-title">Live checkout lab</h2>
+      <p class="section-intro">Run a synthetic checkout lookup with the local Python harness and Agentic API 0.11.0. Inspect the call ID, predict what request 2 needs, then send the result.</p>
+      <section id="local-setup" class="local-setup" aria-labelledby="local-setup-title">
+        <h2 id="local-setup-title">Run the lab locally</h2>
+        <p>Connect to Agentic API 0.11.0 and a tool-capable vLLM model on your machine. The download includes the Python bridge, setup instructions, slides, and both recorded demos.</p>
+        <p class="setup-links"><a href="qcon-attendee-lab.zip" download>Download the lab ZIP</a><a href="README.md">Local setup instructions</a></p>
+      </section>
+
+      <form id="lab-form" class="setup">
+        <div class="choices">
+          <fieldset id="checkout-options">
+            <legend>Checkout</legend>
+            <div class="segments">
+              <label><input type="radio" name="checkout" value="standard" checked><span>$125.50</span></label>
+              <label><input type="radio" name="checkout" value="small"><span>$0.75</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="mode-options" aria-describedby="mode-help">
+            <legend>Carry context with</legend>
+            <div class="segments">
+              <label><input type="radio" name="mode" value="stored"><span>Saved response</span></label>
+              <label><input type="radio" name="mode" value="replay" checked><span>Client replay</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="mode-help" id="mode-help">Replay the earlier input and call, then append the matching tool result with <code>store:false</code>.</p>
+      </form>
+      <div class="runbar">
+        <div id="run-status" class="status" data-state="local" role="status" aria-live="polite" aria-atomic="true">Live actions require the local Python bridge.</div>
+        <div class="actions">
+          <button id="start" type="submit" form="lab-form" class="action primary" disabled>Ask model for lookup</button>
+          <button id="continue" type="button" class="action" disabled>Send tool result</button>
+          <button id="reset" type="button" class="action subtle" hidden>Reset</button>
+          <button id="check" type="button" class="action" hidden>Check server</button>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <dl class="round-summary" id="round-summary" hidden>
+        <div><dt>Tool round</dt><dd id="round-step"></dd></div>
+        <div><dt>Call ID</dt><dd><code id="round-call-id"></code></dd></div>
+      </dl>
+
+      <section class="evidence" aria-label="Request evidence" id="evidence" aria-busy="false">
+        <article class="lane harness" aria-labelledby="client-label">
+          <h2 id="client-label">Harness client</h2>
+          <p class="placeholder" id="client-placeholder">Client request and tool result.</p>
+          <pre id="client-code" aria-label="Harness client excerpt" tabindex="0" hidden><code></code></pre>
+        </article>
+        <article class="lane" aria-labelledby="gateway-label">
+          <h2 id="gateway-label">Agentic API</h2>
+          <p class="placeholder" id="gateway-placeholder">Response state and output items.</p>
+          <pre id="gateway-code" aria-label="Agentic API excerpt" tabindex="0" hidden><code></code></pre>
+        </article>
+        <article class="lane engine" aria-labelledby="engine-label">
+          <h2 id="engine-label">vLLM engine</h2>
+          <p class="placeholder" id="engine-placeholder">Model execution evidence.</p>
+          <pre id="engine-code" aria-label="vLLM engine excerpt" tabindex="0" hidden><code></code></pre>
+        </article>
+      </section>
     </section>
 
-    <form id="lab-form" class="setup">
-      <div class="choices">
-        <fieldset id="checkout-options">
-          <legend>Checkout</legend>
-          <div class="segments">
-            <label><input type="radio" name="checkout" value="standard" checked><span>$125.50</span></label>
-            <label><input type="radio" name="checkout" value="small"><span>$0.75</span></label>
-          </div>
-        </fieldset>
-        <fieldset id="mode-options" aria-describedby="mode-help">
-          <legend>Carry context with</legend>
-          <div class="segments">
-            <label><input type="radio" name="mode" value="stored" checked><span>Saved response</span></label>
-            <label><input type="radio" name="mode" value="replay"><span>Client replay</span></label>
-          </div>
-        </fieldset>
+    <section id="recorded" class="lab-section" aria-labelledby="recorded-title">
+      <h2 id="recorded-title">Recorded exercise</h2>
+      <p class="section-intro">The Money Bug capture used <code>store:false</code>. The assistant requested a shell command, then Codex ran it in the workspace. The parity test failed.</p>
+      <div class="recorded-grid">
+        <div class="recorded-card">
+          <h3>Completed tool call</h3>
+          <p class="recorded-caption">Recorded gateway event, selected fields</p>
+          <pre tabindex="0"><code>{
+  "type": "response.output_item.done",
+  "sequence_number": 169,
+  "item": {
+    "type": "function_call",
+    "name": "exec_command",
+    "arguments": "{\"cmd\": \"python3 -m unittest -v\"}",
+    "call_id": "call_99ea68b932f981f3"
+  }
+}</code></pre>
+        </div>
+        <form id="prediction-form" class="recorded-card">
+          <fieldset>
+            <legend>What does Codex send next?</legend>
+            <div class="prediction-choices">
+              <label><input type="radio" name="prediction" value="result" required><span>Only the test result</span></label>
+              <label><input type="radio" name="prediction" value="replay"><span>Earlier items, including the call, followed by its result with the same <code>call_id</code></span></label>
+              <label><input type="radio" name="prediction" value="pointer"><span>A saved response ID and the test result</span></label>
+              <label><input type="radio" name="prediction" value="wrong-id"><span>Earlier items and the test result with a different <code>call_id</code></span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="action primary">Check prediction</button>
+          <p class="recorded-caption">The check runs in your browser with no model or network request. These choices are predictions. The evidence file documents separate probes.</p>
+        </form>
       </div>
-      <p class="mode-help" id="mode-help">Send the previous response ID with the lookup result.</p>
-    </form>
-    <div class="runbar">
-      <div id="run-status" class="status" data-state="local" role="status" aria-live="polite" aria-atomic="true">Live actions require the local Python bridge.</div>
-      <div class="actions">
-        <button id="start" type="submit" form="lab-form" class="action primary" disabled>Ask model for lookup</button>
-        <button id="continue" type="button" class="action" disabled>Send tool result</button>
-        <button id="reset" type="button" class="action subtle" hidden>Reset</button>
-        <button id="check" type="button" class="action" hidden>Check server</button>
+      <p id="prediction-feedback" class="prediction-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="recorded-answer" class="recorded-card recorded-answer" hidden>
+        <h3>What Codex actually replayed</h3>
+        <p><code>POST /v1/responses</code> sent <strong>22 items</strong> with <code>store:false</code>, <code>stream:true</code>, and no <code>previous_response_id</code>. These are the last two items. Earlier items and extra output lines are omitted.</p>
+        <div class="recorded-grid replay-grid">
+          <div>
+            <h4><code>input[20]</code> · assistant call</h4>
+            <pre tabindex="0"><code>{
+  "type": "function_call",
+  "status": "completed",
+  "name": "exec_command",
+  "arguments": "{\"cmd\": \"python3 -m unittest -v\"}",
+  "call_id": "call_99ea68b932f981f3"
+}</code></pre>
+          </div>
+          <div>
+            <h4><code>input[21]</code> · harness result</h4>
+            <pre tabindex="0"><code>{
+  "type": "function_call_output",
+  "call_id": "call_99ea68b932f981f3",
+  "output": "Process exited with code 1\nFAILED (failures=4)"
+}</code></pre>
+          </div>
+        </div>
       </div>
-    </div>
-    <p id="error" class="error" role="alert" hidden></p>
-
-    <section class="evidence" aria-label="Request evidence" id="evidence" aria-busy="false">
-      <article class="lane harness" aria-labelledby="client-label">
-        <h2 id="client-label">Harness client</h2>
-        <p class="placeholder" id="client-placeholder">Client request and tool result.</p>
-        <pre id="client-code" aria-label="Harness client excerpt" tabindex="0" hidden><code></code></pre>
-      </article>
-      <article class="lane" aria-labelledby="gateway-label">
-        <h2 id="gateway-label">Agentic API</h2>
-        <p class="placeholder" id="gateway-placeholder">Response state and output items.</p>
-        <pre id="gateway-code" aria-label="Agentic API excerpt" tabindex="0" hidden><code></code></pre>
-      </article>
-      <article class="lane engine" aria-labelledby="engine-label">
-        <h2 id="engine-label">vLLM engine</h2>
-        <p class="placeholder" id="engine-placeholder">Model execution evidence.</p>
-        <pre id="engine-code" aria-label="vLLM engine excerpt" tabindex="0" hidden><code></code></pre>
-      </article>
+      <p class="setup-links evidence-links"><a href="../qcon-demos/money-bug-evidence.txt">Read the Money Bug evidence</a><a href="../index.html#10">See the full trace slide</a><a href="../qcon-demos/qcon-saved-response.mp4">Watch the saved-response example</a></p>
     </section>
   </main>
 </body>

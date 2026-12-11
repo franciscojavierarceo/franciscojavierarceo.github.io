@@ -1,6 +1,12 @@
-# QCon live checkout lab
+# QCon Agentic inference lab
+
+## Live checkout lab
 
 The browser runs two real Responses requests through a local Agentic API 0.11.0 gateway. It uses one fixed synthetic checkout and runs `lookup_checkout` locally in Python. The fixture returns 12550 cents for the standard checkout and 75 cents for the small checkout. Stored mode sends the saved response ID and tool result on request 2. Replay mode sends the original user input, prior output items, and matching tool result with `store:false`.
+
+## Recorded browser exercise
+
+Open `qcon-lab/#recorded` to predict the next request in the Money Bug trace. The browser checks the answer without a model, gateway, or code installation. The revealed excerpt shows the final two of 22 captured input items and their matching `call_id`. The evidence link covers the selected records and any separate probes.
 
 ## Run it locally
 
@@ -26,7 +32,7 @@ curl --fail-with-body http://127.0.0.1:9000/v1/models
 python3 qcon-lab/bridge.py --root . --port 8765 --gateway http://127.0.0.1:9000/v1 --model Qwen/Qwen3.5-4B --qwen-no-thinking
 ```
 
-Open `http://127.0.0.1:8765/qcon-lab/` for the lab or `http://127.0.0.1:8765/` for the deck. The root route uses `qcon-agentic-inference.html` when `index.html` is absent. The bridge serves those deck entrypoints and files under `qcon-lab/` and `qcon-demos/`. Substitute the exact served model ID for `--model`. Omit `--qwen-no-thinking` for other model families. For an already running v0.11.0 gateway on another local port, pass its loopback `/v1` address. A trusted private port forward may make a gateway reachable on loopback. The bridge sends no credentials and accepts only `http://127.0.0.1:PORT/v1` destinations.
+Open `http://127.0.0.1:8765/qcon-lab/#live` for the live lab or `http://127.0.0.1:8765/` for the deck. The root route uses `qcon-agentic-inference.html` when `index.html` is absent. The bridge serves those deck entrypoints and files under `qcon-lab/` and `qcon-demos/`. Substitute the exact served model ID for `--model`. Omit `--qwen-no-thinking` for other model families. For an already running v0.11.0 gateway on another local port, pass its loopback `/v1` address. A trusted private port forward may make a gateway reachable on loopback. The bridge sends no credentials and accepts only `http://127.0.0.1:PORT/v1` destinations.
 
 For each checkout and mode, select **Ask model for lookup**, then **Send tool result**. Look for a matching `call_id` and the expected cents. The client and gateway display selected request and response fields. The engine panel requires `--engine-log` pointing to a local upstream tap that observed the matching call ID in a real request or response. Health status checks that the gateway lists the model. It does not discover the gateway version, so confirm the installed version before startup.
 

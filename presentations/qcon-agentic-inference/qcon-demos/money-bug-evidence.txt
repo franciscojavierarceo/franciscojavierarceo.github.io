@@ -1,0 +1,262 @@
+QCon AI New York | Selected harness trace evidence
+
+The Money Bug uses a synthetic checkout fixture. The captured stack was Codex
+0.171.0-alpha.13.2, Agentic API 0.11.0, and vLLM 0.29.0 serving
+Qwen/Qwen3.5-4B on one DGX Spark GB10. The clips show selected excerpts with
+edited pacing. All time ranges below are playback positions.
+
+MONEY BUG | CLIENT REPLAY | 50 SECONDS
+
+00:00–00:08  Initial request and user prompt
+00:08–00:19  Failing unit test
+00:19–00:29  Tool result and replayed history
+00:29–00:39  One-line edit
+00:39–00:50  Passing test and independent verification
+
+Initial tool-bearing POST /v1/responses
+Selected request fields present on both the client and engine wires
+
+  "model": "Qwen/Qwen3.5-4B", "store": false, "stream": true
+  input length = 4
+  input[3] = type "message", role "user", content[0].type "input_text"
+
+The text in input[3].content[0] (wrapped for reading)
+
+  Find and fix the checkout feature mismatch that makes this synthetic
+  underwriting service produce different scores online than it does offline.
+  Keep the fixed model artifact, the offline training features, and the
+  existing parity tests unchanged. Verify the fix by running python3 -m
+  unittest -v.
+
+Selected exec_command schema fields (optional properties omitted)
+
+  {
+    "type": "function", "name": "exec_command", "strict": false,
+    "parameters": {
+      "type": "object", "required": ["cmd"],
+      "properties": {"cmd": {"type": "string"}},
+      "additionalProperties": false
+    }
+  }
+
+Failing round | Selected SSE on both wires
+
+  seq 158  response.output_item.added
+           function_call, exec_command, call_99ea68b932f981f3
+           status "in_progress", arguments ""
+  seq 159–167  response.function_call_arguments.delta
+               Ordered delta strings, encoded as JSON:
+               ["{\"cmd\": \"", "python", "3", " -", "m", " unittest", " -", "v", "\"}"]
+  seq 168  response.function_call_arguments.done
+           Reassembled argument value {"cmd": "python3 -m unittest -v"}
+  seq 169  response.output_item.done
+           {"type":"function_call","name":"exec_command",
+            "call_id":"call_99ea68b932f981f3","status":"completed",
+            "arguments":"{\"cmd\": \"python3 -m unittest -v\"}"}
+  seq 170  response.completed, response.status "completed"
+
+The harness ran that command locally. Its selected output lines were
+
+  Process exited with code 1
+  AssertionError: Tuples differ: (125.5, 4) != (12550, 4)
+  AssertionError: Tuples differ: (0.75, 1) != (75, 1)
+  Ran 2 tests in 0.000s
+  FAILED (failures=4)
+
+Replay POST /v1/responses | Exact zero-based positions on both wires
+
+  "store": false, "stream": true
+  previous_response_id omitted
+  input length = 22
+  input[3]  earlier user message shown above
+  input[20] completed function_call named exec_command
+            call_id "call_99ea68b932f981f3"
+            arguments "{\"cmd\": \"python3 -m unittest -v\"}"
+  input[21] function_call_output
+            call_id "call_99ea68b932f981f3"
+            output includes the failing text shown above
+
+Agentic API forwarded the matching result to vLLM. Its upstream copy adds
+status "completed" to input[21]. The call ID joins the generated call and
+the tool output. The SSE item ID and the response ID identify other objects.
+
+Patch and verification
+
+The captured edit call call_bcbfb5d59ff72c67 completed and the local edit
+command exited 0. The exact changed lines in features.py were
+
+-    return (checkout["amount_usd_cents"] / 100, checkout["completed_checkouts"])
++    return (checkout["amount_usd_cents"], checkout["completed_checkouts"])
+
+Codex then ran the passing test with call_959a513a30390bc4 and returned its
+matching tool result across both wires. A separate post-run verifier invoked
+python3 -m unittest -v and independently exited 0.
+
+  Ran 2 tests in 0.000s
+
+  OK
+
+The before/after SHA-256 values matched for model.json, scoring.py, and
+test_parity.py. The verifier checked feature-vector and score parity on
+both checkouts.
+
+Online scores | independent rerun with the original frozen model and scorer
+
+  Fixture   Input before   Input after   Online before      Online after / offline
+  $125.50   125.50 dollars 12,550 cents  0.49686254117969253 0.2218358150752995
+  $0.75     0.75 dollars       75 cents  0.32080495891969163 0.31918928918436135
+
+The online score after the patch matched the offline score for each
+fixture. The model, scorer, and original tests matched by SHA-256. The
+slide rounds scores to six decimals.
+
+Money Bug turn timing | accepted Codex capture
+
+Codex lifecycle task_started:  2026-12-05T05:29:21.970Z
+Codex lifecycle task_complete: 2026-12-05T05:31:43.737Z
+Elapsed Codex turn:             141.767 seconds
+
+Elapsed from task_started to response.output_item.done at the client tap:
+  61.153 s   Baseline test call, call_99ea68b932f981f3
+  117.729 s  Patch call, call_bcbfb5d59ff72c67
+  126.572 s  Test rerun call, call_959a513a30390bc4
+
+These timestamps mark completed call proposals. The two parity tests
+passed in the separate verifier after task_complete (exit 0). The capture
+has no end timestamp for that verifier.
+
+One task, all observed requests | accepted Money Bug capture
+
+Both taps record 17 POST /v1/responses requests between Codex task_started
+and task_complete. We matched requests by chronological starts and input
+item counts, then checked reported input, cached-input and output counts
+where both streams completed. The separate independent verifier is outside
+this window. Elapsed time below is the vLLM tap request start.
+
+  #  vLLM start  Client trace  vLLM trace    Input   Cached  Output  Kind
+   1    0.077 s  c6b8aa20ecb0  5195983ea7c8   7,283       0      80  Tool call
+   2    0.112 s  197f897dbe33  7152e11208c7       —       —       —  Title request
+   3    6.476 s  c52dcc608fc0  c7390e2baff5   7,433   6,864      91  Tool call
+   4   35.637 s  4a84e220af90  3d9b3cf12ca5   7,549   7,392      53  Tool call
+   5   38.784 s  5f150555348b  e147c986c449   7,712   7,392     148  Tool call
+   6   47.399 s  42cb2c85f9bc  bd5c6e12e021   8,030   7,392      49  Tool call
+   7   50.398 s  db2da2a641a9  6141d73f0b3b   8,371   7,920     186  Tool call
+   8   61.284 s  34852ac3edb5  56b5de9eb6b1   9,457   7,920     233  Tool call
+   9   75.103 s  0e9d65c41ba3  07e7c17eabdc   3,220       0     251  Handoff summary
+  10   89.950 s  e9b9867f82c5  4cf6e06c1f44   7,588   6,864      79  Tool call
+  11   94.833 s  7d6aa586db61  aa8405c7e1e9   7,742   7,392      90  Tool call
+  12  100.144 s  92a00bcadfb4  58382e12a407   7,935   7,392      74  Tool call
+  13  104.643 s  327273e74ea3  6dd5830dcbb2   8,119   7,920      91  Tool call
+  14  110.032 s  af057e9e0834  dee94ed4dc29   8,500   7,920     131  Tool call
+  15  117.830 s  5448439f5e4f  ec81b37195bf   8,685   8,448      66  Tool call
+  16  121.831 s  e4a22c7a13bf  43396437df77   8,855   8,448      81  Tool call
+  17  126.691 s  6a9d5ae70681  4979098d9898   9,055   8,448     258  Final answer
+
+Totals for the 16 completed usage records: 125,534 input tokens,
+including 107,712 cached input tokens, and 1,961 output tokens.
+The auxiliary title request reached both taps but has no completed usage
+record. Repeated prompt tokens count each time they appear in usage.
+
+Codex handoff | accepted Money Bug capture
+
+Elapsed from task_started to the Codex compacted event: 89.918 s.
+All three client requests used POST /v1/responses and store:false.
+Counts:
+  Client request   vLLM request   Input items  Input tokens  Cached
+  34852ac3edb5      56b5de9eb6b1    22           9,457         7,920
+  0e9d65c41ba3      07e7c17eabdc    27           3,220             0
+  e9b9867f82c5      4cf6e06c1f44     5           7,588         6,864
+
+Items count the client input array. Token usage agrees on both wires.
+The middle request is a tool-free handoff prompt on the usual Responses
+route. Its response ID, resp_01a244ae-d08d-78c0-92bc-a2c2d0eca364, matches
+the compacted event. Codex logged four replacement history messages that
+match items 1 through 4 of the resumed request. The extra first item is a
+developer instruction. These are input and cache-usage counts.
+
+  +75.013 s   Earlier edit proposal, call_be57616739f8a55b.
+              The shell exited 0 with empty output.
+  +89.918 s   Handoff records “Fix Applied” and says / 100 was removed.
+  +104.540 s  File-read proposal, call_8814ab5dcee01768. Its returned
+              online_features still divides amount_usd_cents by 100.
+  +117.729 s  Accepted edit proposal, call_bcbfb5d59ff72c67.
+
+Times mark completed call proposals or the labeled Codex lifecycle event.
+The final independent verifier reran both tests after the turn.
+
+Score-only workaround | separate December 10 local verifier rerun
+
+On temporary copies, the workaround retained amount_usd_cents / 100 in
+online_features. It changed scoring.py to round(amount * 100) when the
+amount was a float. All three copies used identical model.json and test_parity.py.
+
+  Case                   Feature parity      Score parity    Exit
+  Buggy baseline         2 failed subtests   2 failed        1
+  Score-only workaround  2 failed subtests   Pass            1
+  Recorded patch         Pass                Pass            0
+
+The workaround matched the offline score on both fixtures:
+  $125.50  0.2218358150752995
+  $0.75    0.31918928918436135
+
+The recorded Codex patch preserved the original scoring.py hash. The
+workaround changed it. These runs used python3 -B -m unittest -v and the
+same two synthetic checkouts. The workaround was separate from the Codex capture.
+
+SAVED CHECKOUT LOOKUP | SEPARATE HTTP CLIENT RUN | 36 SECONDS
+
+00:00–00:08  Start with store:true
+00:08–00:16  Retrieve the saved response and run the local lookup
+00:16–00:28  Continue by saved ID and inspect reconstructed engine input
+00:28–00:36  Model answer
+
+The client began with store:true and declared lookup_checkout, which takes
+checkout_id as a required string. The assistant called it for demo-checkout-7
+with call_id "chatcmpl-tool-ae3ce64062ddcf85". The client retrieved the
+completed response with GET /v1/responses/resp_01a244b1-424a-7980-9fc1-1e6dcda65eca.
+The harness lookup produced {"amount_cents": 12550}.
+
+Selected fields of the next client POST /v1/responses
+
+  {
+    "store": true,
+    "previous_response_id": "resp_01a244b1-424a-7980-9fc1-1e6dcda65eca",
+    "input": [
+      {"type":"function_call_output","call_id":"chatcmpl-tool-ae3ce64062ddcf85",
+       "output":"{\"amount_cents\": 12550}"}
+    ],
+    "tool_choice": "none"
+  }
+
+Agentic API reconstructed these three upstream input items in order
+
+  input[0] user message
+           Look up synthetic checkout demo-checkout-7 using lookup_checkout.
+           After the tool result arrives, report its amount in cents.
+           Return only the integer.
+  input[1] completed function_call, name "lookup_checkout"
+           call_id "chatcmpl-tool-ae3ce64062ddcf85"
+           arguments "{\"checkout_id\": \"demo-checkout-7\"}"
+  input[2] completed function_call_output
+           call_id "chatcmpl-tool-ae3ce64062ddcf85"
+           output "{\"amount_cents\": 12550}"
+
+The upstream request used reconstructed inputs and omitted the response
+pointer. The final answer was 12550. This capture demonstrates saved
+application state. Cache reuse and inference performance require separate
+measurements.
+
+SEPARATE SYNTHETIC NEGATIVE PROBE | DECEMBER 6, 2026
+
+The local Agentic API 0.11.0 control replay sent user message, assistant call,
+and matching tool output and returned HTTP 200. With the same setup:
+
+  Result only, earlier history omitted     HTTP 400, "No user query found in messages."
+  User and result, assistant call omitted  HTTP 200
+  Result call_id field omitted             HTTP 400, invalid_request_error
+  Result call_id value mismatched          HTTP 200
+  Prior pointer from a store:false round   HTTP 400, previous_response_not_found
+
+Check history and call linkage separately from HTTP status. The two HTTP 200
+variants above are transport observations from this probe. The recordings
+use the matched calls shown earlier.
