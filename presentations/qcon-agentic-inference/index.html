@@ -192,6 +192,34 @@ body:has(#slide.cover-slide) > header { display: none; }
   }
   .cover-art img { width: clamp(120px, 32vw, 216px); max-height: 188px; }
 }
+.cover-copy { grid-area: 1 / 1; }
+.cover-art { grid-area: 1 / 2; }
+.cover-demo-qr {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  width: clamp(114px, 19vh, 153px);
+  margin: 0 clamp(16px, 2vw, 28px) clamp(12px, 3vh, 23px) 0;
+  padding: 5px 5px 8px;
+  border: 1px solid #ccd9e3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.cover-demo-qr img { display: block; width: 100%; height: auto; }
+.cover-demo-qr:is(:hover, :focus-visible) { border-color: #1467a9; text-decoration: underline; }
+@media (max-width: 820px) {
+  .cover-art, .cover-demo-qr { grid-area: 2 / 1; }
+  .cover-art { justify-items: start; padding-inline-start: 9vw; min-height: max(158px, 22vh); }
+  .cover-demo-qr { margin: 0 6vw 12px 0; }
+}
 .stack-diagram {
   --stack-gap: clamp(15px, 1.7vw, 26px);
   --stack-label-width: clamp(106px, 10vw, 156px);
@@ -963,7 +991,7 @@ main.money-bug-slide .subtitle { max-width: 80ch; margin-bottom: 0; }
   white-space: pre;
 }
 @media (min-width: 1024px) {
-  .round-evidence:has(.terminal:is([data-terminal-mode="request"], [data-terminal-mode="forward"])) {
+  .round-evidence {
     grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
   }
 }
@@ -1535,60 +1563,17 @@ main:has(.qcon-parity) .subtitle { font-size: clamp(18px, 1.65vw, 24px); max-wid
   .qcon-parity-summary { margin-top: 11px; }
 }
 
-main:has(.stage-demo) h1 { max-width: none; margin-bottom: .18em; }
-main:has(.stage-demo) .subtitle {
-  margin-bottom: clamp(18px, 3vh, 35px);
-  font-size: clamp(19px, 1.7vw, 26px);
-}
-.stage-demo {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 68px);
-  align-items: start;
-}
-.stage-demo .outcome-stages p { max-width: 45ch; }
-.stage-demo-launch {
-  border-top: 3px solid var(--brand-blue);
-  padding-top: clamp(12px, 1.8vw, 24px);
-}
-.stage-demo-launch p { margin: 0; }
-.stage-demo-launch .stage-demo-fixture {
-  color: var(--text);
-  font-size: clamp(33px, 4.3vw, 64px);
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -.04em;
-}
-.stage-demo-fixture span {
-  margin-inline-start: .45em;
-  color: var(--muted);
-  font: 700 clamp(14px, 1.37vw, 20px)/1.25 monospace;
-  letter-spacing: 0;
-}
-.stage-demo-launch .stage-demo-tool {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: clamp(15px, 1.45vw, 21px);
-  line-height: 1.35;
-}
-.stage-demo-launch .lab-links { margin-top: clamp(14px, 2vw, 26px); }
-.stage-demo-launch .lab-launch { padding: 10px 13px; }
-@media (max-width: 740px) {
-  .stage-demo { grid-template-columns: 1fr; }
-}
-
-
-/* Routing audience vote */
-#slide:has(.qcon-worker-vote) h1 {
+/* Routing tradeoff */
+#slide:has(.qcon-worker-routing) h1 {
   max-width: none;
   margin-bottom: .26em;
 }
-#slide:has(.qcon-worker-vote) .subtitle {
+#slide:has(.qcon-worker-routing) .subtitle {
   max-width: none;
   margin-bottom: clamp(16px, 2.8vh, 26px);
 }
-.qcon-worker-vote figure { margin: 0; }
-.qcon-worker-vote .qcon-worker-row {
+.qcon-worker-routing figure { margin: 0; }
+.qcon-worker-routing .qcon-worker-row {
   display: grid;
   grid-template-columns: minmax(185px, .32fr) minmax(0, 1fr);
   align-items: center;
@@ -1596,10 +1581,10 @@ main:has(.stage-demo) .subtitle {
   padding: clamp(10px, 1.8vh, 18px) 0;
   border-top: 1px solid var(--border);
 }
-.qcon-worker-vote .qcon-worker-row:last-child {
+.qcon-worker-routing .qcon-worker-row:last-child {
   border-bottom: 1px solid var(--border);
 }
-.qcon-worker-vote .qcon-worker-option {
+.qcon-worker-routing .qcon-worker-option {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -1608,7 +1593,7 @@ main:has(.stage-demo) .subtitle {
   font-size: clamp(20px, 2.1vw, 30px);
   line-height: 1.12;
 }
-.qcon-worker-vote .qcon-worker-letter {
+.qcon-worker-routing .qcon-worker-letter {
   display: grid;
   place-items: center;
   width: 1.6em;
@@ -1616,14 +1601,14 @@ main:has(.stage-demo) .subtitle {
   border: 1px solid var(--text);
   font-weight: 700;
 }
-.qcon-worker-vote .qcon-worker-option small {
+.qcon-worker-routing .qcon-worker-option small {
   display: block;
   margin-top: 4px;
   color: var(--muted);
   font-size: .68em;
   font-weight: 400;
 }
-.qcon-worker-vote .qcon-worker-bar {
+.qcon-worker-routing .qcon-worker-bar {
   display: flex;
   min-height: clamp(40px, 7vh, 64px);
   background: #ececec;
@@ -1631,7 +1616,7 @@ main:has(.stage-demo) .subtitle {
   border: 1px solid #aeaeae;
   font-variant-numeric: tabular-nums;
 }
-.qcon-worker-vote .qcon-worker-bar span {
+.qcon-worker-routing .qcon-worker-bar span {
   display: grid;
   align-content: center;
   padding: 5px 8px;
@@ -1640,67 +1625,47 @@ main:has(.stage-demo) .subtitle {
   font-size: clamp(14px, 1.65vw, 24px);
   font-weight: 700;
 }
-.qcon-worker-vote .qcon-worker-bar .qcon-worker-cached {
+.qcon-worker-routing .qcon-worker-bar .qcon-worker-cached {
   width: var(--qcon-worker-cached);
   background: var(--brand-blue);
   border-right: 1px solid #5b5b5b;
 }
-.qcon-worker-vote .qcon-worker-bar .qcon-worker-uncached { flex: 1; }
-.qcon-worker-vote .qcon-worker-vote-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
-  margin: clamp(12px, 2vh, 24px) 0 0;
-}
-.qcon-worker-vote .qcon-worker-vote-line p {
-  margin: 0;
-  font-size: clamp(17px, 1.85vw, 25px);
-  font-weight: 700;
-}
-.qcon-worker-vote button {
-  background: var(--panel);
-  font-size: clamp(14px, 1.4vw, 19px);
-}
-.qcon-worker-vote button:hover { background: var(--panel-muted); }
-.qcon-worker-vote .qcon-worker-decision {
+.qcon-worker-routing .qcon-worker-bar .qcon-worker-uncached { flex: 1; }
+.qcon-worker-routing .qcon-worker-decision {
   margin: 10px 0 0;
   padding-left: 12px;
   border-left: 4px solid var(--brand-gold);
 }
-.qcon-worker-vote .qcon-worker-decision strong {
+.qcon-worker-routing .qcon-worker-decision strong {
   font-size: clamp(17px, 2vw, 28px);
 }
-.qcon-worker-vote .qcon-worker-detail,
-.qcon-worker-vote .qcon-worker-scope {
+.qcon-worker-routing .qcon-worker-detail,
+.qcon-worker-routing .qcon-worker-scope {
   margin: 4px 0 0;
   color: var(--muted);
   font-size: clamp(14px, 1.35vw, 20px);
   line-height: 1.32;
 }
-.qcon-worker-vote .qcon-worker-scope { margin-top: 12px; }
+.qcon-worker-routing .qcon-worker-scope { margin-top: 12px; }
 @media (max-width: 650px) {
-  #slide:has(.qcon-worker-vote) { padding-block: 15px; }
-  #slide:has(.qcon-worker-vote) h1 { font-size: clamp(28px, 8.4vw, 36px); }
-  #slide:has(.qcon-worker-vote) .subtitle { margin-bottom: 13px; }
-  #slide:has(.qcon-worker-vote) .links { margin-top: 9px; }
-  .qcon-worker-vote .qcon-worker-row {
+  #slide:has(.qcon-worker-routing) { padding-block: 15px; }
+  #slide:has(.qcon-worker-routing) h1 { font-size: clamp(28px, 8.4vw, 36px); }
+  #slide:has(.qcon-worker-routing) .subtitle { margin-bottom: 13px; }
+  #slide:has(.qcon-worker-routing) .links { margin-top: 9px; }
+  .qcon-worker-routing .qcon-worker-row {
     grid-template-columns: 1fr;
     padding-block: 9px;
     gap: 7px;
   }
-  .qcon-worker-vote .qcon-worker-bar span { padding-inline: 3px; }
-  .qcon-worker-vote .qcon-worker-bar { min-height: 43px; }
-  .qcon-worker-vote .qcon-worker-vote-line { margin-top: 10px; }
+  .qcon-worker-routing .qcon-worker-bar span { padding-inline: 3px; }
+  .qcon-worker-routing .qcon-worker-bar { min-height: 43px; }
 }
 
 
 @media (min-width: 741px) and (max-height: 630px) {
-  #slide:has(.qcon-worker-vote) .subtitle { font-size: 20px; margin-bottom: 12px; }
-  #slide:has(.qcon-worker-vote) .links { margin-top: 10px; }
-  .qcon-worker-vote .qcon-worker-row { padding-block: 8px; }
-  .qcon-worker-vote .qcon-worker-vote-line { margin-top: 8px; }
+  #slide:has(.qcon-worker-routing) .subtitle { font-size: 20px; margin-bottom: 12px; }
+  #slide:has(.qcon-worker-routing) .links { margin-top: 10px; }
+  .qcon-worker-routing .qcon-worker-row { padding-block: 8px; }
 }
 
 /* One projected timeline for the gateway tool-order exercise. */
@@ -1718,44 +1683,90 @@ main:has(.stage-demo) .subtitle {
   padding: 7px 12px;
   font: 600 clamp(13px, 1.3vw, 19px)/1.25 Arial, Helvetica, sans-serif;
 }
-.qcon-ordered-tools table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
+.qcon-order-diagram {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(28px, 4.5vw, 72px) minmax(0, 1fr) clamp(30px, 4.7vw, 75px) minmax(0, 1.05fr);
+  align-items: center;
 }
-.qcon-ordered-tools col:first-child { width: 36%; }
-.qcon-ordered-tools :is(th, td) {
-  padding: clamp(10px, 1.75vh, 18px) clamp(8px, 1.5vw, 20px);
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: middle;
+.qcon-order-node {
+  padding: clamp(11px, 1.35vw, 20px);
+  border: 1px solid #bfd9ed;
+  border-radius: 12px;
+  background: var(--panel);
 }
-.qcon-ordered-tools tr > :first-child { padding-left: 0; }
-.qcon-ordered-tools thead th {
-  padding-top: 0;
-  border-bottom: 2px solid var(--text);
-  color: var(--muted);
-  font-size: clamp(13px, 1.5vw, 21px);
-}
-.qcon-ordered-tools tbody th, .qcon-ordered-tools td {
-  font-size: clamp(17px, 2.05vw, 30px);
+.qcon-order-client, .qcon-order-gateway { min-height: 196px; }
+.qcon-order-gateway { background: #f0f8ff; }
+.qcon-order-node h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 6px;
+  font-size: clamp(16px, 1.63vw, 25px);
   line-height: 1.12;
+  letter-spacing: -.018em;
 }
-.qcon-ordered-tools code {
-  display: block;
-  margin-top: 4px;
+.qcon-order-node h2 .stack-mark { width: 26px; height: 26px; }
+.qcon-order-role, .qcon-order-empty, .qcon-order-buffer, [data-order-tool-status] {
+  margin: 0;
   color: var(--muted);
-  font-size: clamp(12px, 1.35vw, 19px);
-  white-space: nowrap;
+  font-size: clamp(14px, 1.3vw, 19px);
+  line-height: 1.26;
 }
-.qcon-ordered-tools td[data-state="finished"] strong {
-  box-shadow: inset 0 -.24em var(--brand-gold);
+.qcon-order-buffer, .qcon-order-empty { margin-top: 13px; }
+.qcon-order-stream {
+  margin: 7px 0 0;
+  padding-inline-start: 1.4em;
+  color: #174a72;
+  font-size: clamp(14px, 1.22vw, 18px);
 }
-.qcon-ordered-tools td[data-state="emitted"] strong {
-  box-shadow: inset 0 -.24em var(--brand-blue);
+.qcon-order-stream li { padding-block: 5px; }
+.qcon-order-stream li + li { border-top: 1px solid #d7e8f5; }
+.qcon-order-stream li span, .qcon-order-held span { display: block; }
+.qcon-order-held { padding: 6px 8px; border-left: 3px solid var(--brand-gold); background: #fff6df; }
+.qcon-order-node code { color: #174a72; }
+.qcon-order-tools { display: grid; gap: 9px; grid-template-rows: repeat(2, 1fr); }
+.qcon-order-tool { padding-block: clamp(8px, 1vw, 13px); }
+[data-order-tool-status] { margin-top: 4px; }
+.qcon-order-tool[data-state="finished"] [data-order-tool-status] { color: #684600; font-weight: 700; }
+.qcon-order-wire { height: 2px; background: #b4d0e6; }
+.qcon-order-branches { display: block; width: 100%; height: 100%; }
+.qcon-order-branches path { stroke: #b4d0e6; stroke-width: 2; vector-effect: non-scaling-stroke; fill: none; }
+.qcon-order-packet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #1467a9;
+  border-radius: 50%;
+  background: #e4f3ff;
+  color: #174a72;
+  font: 700 13px/1 monospace;
+  pointer-events: none;
 }
-.qcon-ordered-tools td[data-state="waiting"] { color: var(--muted); }
+.qcon-order-return { border-color: #9a6b00; background: #ffeab7; color: #684600; }
+@media (max-width: 740px) {
+  .qcon-order-diagram { grid-template-columns: minmax(0, 1fr); }
+  .qcon-order-wire, .qcon-order-branches { width: 2px; height: 16px; justify-self: center; background: #b4d0e6; }
+  .qcon-order-branches path { display: none; }
+  .qcon-order-client, .qcon-order-gateway { min-height: 0; }
+  .qcon-order-tools { grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+}
+@media (min-width: 741px) and (max-height: 630px) {
+  #slide:has(.qcon-ordered-tools) .subtitle { margin-bottom: 10px; }
+  .qcon-ordered-tools .stepbuttons { margin-bottom: 8px; }
+  #slide .qcon-ordered-tools .qcon-ordered-message { margin-top: 9px; min-height: 0; }
+  .qcon-order-node { padding: 9px 11px; }
+  .qcon-order-client, .qcon-order-gateway { min-height: 150px; }
+  .qcon-order-node h2 { margin-bottom: 4px; }
+  .qcon-order-node h2 .stack-mark { width: 22px; height: 22px; }
+  .qcon-order-buffer, .qcon-order-empty { margin-top: 8px; }
+  .qcon-order-stream li { padding-block: 3px; }
+}
 .qcon-ordered-tools .qcon-ordered-message {
   min-height: 2.35em;
   margin: clamp(14px, 2.2vh, 25px) 0 0;
@@ -1771,7 +1782,6 @@ main:has(.stage-demo) .subtitle {
   #slide:has(.qcon-ordered-tools) .links { margin-top: 9px; }
   .qcon-ordered-tools .stepbuttons { gap: 6px; }
   .qcon-ordered-tools .stepbuttons button { padding: 6px 8px; }
-  .qcon-ordered-tools :is(th, td) { padding-inline: 5px; }
 }
 
 
@@ -1807,29 +1817,53 @@ main:has(.qcon-compaction) .subtitle {
   line-height: 1.15;
   letter-spacing: -.025em;
 }
-.qcon-compaction table {
+.qcon-compaction-chart {
+  display: block;
   width: 100%;
-  margin-top: 8px;
-  border-collapse: collapse;
-  font-size: clamp(15px, 1.62vw, 23px);
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
+  margin-top: 5px;
+  overflow: visible;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.qcon-compaction th, .qcon-compaction td {
-  padding: clamp(10px, 2vh, 19px) clamp(7px, 1.15vw, 16px);
-  border-bottom: 1px solid var(--border);
-  text-align: right;
+.qcon-compaction-chart [hidden] { display: none; }
+.compaction-gridline { stroke: #dbe4ec; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.compaction-series, .compaction-drop {
+  fill: none;
+  stroke: #1467a9;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
-.qcon-compaction tr > :first-child { text-align: left; }
-.qcon-compaction .qcon-compaction-count-heading { white-space: nowrap; }
-.qcon-compaction thead th {
+.compaction-drop { stroke-dasharray: 4 5; opacity: .55; }
+.compaction-sample { fill: #1467a9; }
+.compaction-band { fill: #fff3d5; }
+.compaction-boundary { stroke: #8b670d; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.compaction-handoff-point { fill: var(--brand-gold); stroke: #7d5900; }
+.compaction-tick { fill: var(--muted); font-size: 14px; }
+.compaction-value { fill: #1467a9; font-size: 17px; font-weight: 700; }
+.compaction-handoff-label { fill: #684600; font-size: 14px; font-weight: 700; }
+.qcon-compaction-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 7px;
   color: var(--muted);
-  font-size: .8em;
-  font-weight: 700;
+  font-size: clamp(13px, 1.13vw, 16px);
 }
-.qcon-compaction tbody tr:nth-child(2) { background: #fff6df; }
-.qcon-compaction tbody tr:last-child { background: #e9f5ff; color: var(--qcon-compact-blue); }
-.qcon-compaction .qcon-compaction-values { font-weight: 700; }
+.qcon-compaction-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.qcon-compaction-legend span::before {
+  content: "";
+  background: #1467a9;
+  width: 16px;
+  height: 2px;
+}
+.qcon-compaction-legend span + span::before {
+  border-radius: 50%;
+  background: var(--brand-gold);
+  border: 1px solid #7d5900;
+  width: 8px;
+  height: 8px;
+}
+.qcon-compaction-stat { display: inline-block; margin-inline-start: .7em; }
 .qcon-compaction-question {
   margin: 12px 0 0;
   font-size: clamp(16px, 1.48vw, 22px);
@@ -1879,7 +1913,9 @@ main:has(.qcon-compaction) .links { margin-top: 12px; }
   .qcon-compaction-grid > section,
   .qcon-compaction-grid > aside { padding-top: 8px; }
   .qcon-compaction-grid > aside { grid-row: 1; }
-  .qcon-compaction th, .qcon-compaction td { padding: 8px 5px; }
+  .compaction-tick, .compaction-handoff-label { font-size: 21px; }
+  .compaction-value { font-size: 23px; }
+  .qcon-compaction-stat { margin-inline-start: 0; }
   .qcon-compaction .qcon-compaction-count-heading { white-space: normal; }
   .qcon-compaction-question { margin-top: 9px; }
   .qcon-compaction aside p:not(.qcon-compaction-counter) { margin-top: 8px; }
@@ -1911,9 +1947,7 @@ main:has(.qcon-compaction) .links { margin-top: 12px; }
   #slide:has(.trace-comparison):not(:has(.trace-evidence)) .links { margin-top: 10px; }
   #slide:has(.qcon-compaction, .qcon-ordered-tools, .score-probe) .links { margin-top: 8px; }
   .qcon-compaction { margin-top: 13px; }
-  .qcon-compaction th, .qcon-compaction td { padding-block: 8px; }
   .qcon-compaction .qcon-compaction-meta { margin-top: 10px; }
-  .qcon-ordered-tools :is(th, td) { padding-block: 8px; }
 }
 #slide:has(.server-tool-round) h1 { max-width: none; margin-bottom: .17em; }
 #slide:has(.server-tool-round) .subtitle { margin-bottom: 13px; font-size: clamp(17px,1.65vw,24px); }
@@ -2045,6 +2079,126 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
   .money-score-summary th, .money-score-summary td { padding-inline: 6px; }
   .qcon-parity .money-score-table td { white-space: normal; }
 }
+/* Optional retrieval walkthrough */
+:is(main:has(.rag-intro), main.rag-trace) h1 { max-width: none; margin-bottom: .18em; }
+:is(main:has(.rag-intro), main.rag-trace) .subtitle {
+  max-width: none;
+  margin-bottom: clamp(14px, 2.6vh, 30px);
+  font-size: clamp(18px, 1.7vw, 26px);
+}
+.rag-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(26px, 4.2vw) minmax(0, 1fr) minmax(26px, 4.2vw) minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: clamp(12px, 2.4vh, 24px);
+}
+.rag-lane {
+  margin: 0;
+  color: #1467a9;
+  font: 700 clamp(12px, 1.1vw, 16px)/1.3 monospace;
+}
+.rag-before { grid-column: 1 / -1; grid-row: 1; }
+.rag-during { grid-column: 1; grid-row: 3; align-self: end; }
+.rag-papers { grid-column: 1; grid-row: 2; margin: 0; padding: 0; list-style: none; }
+.rag-papers li {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 3px 11px;
+  padding: 6px 0;
+  border-bottom: 1px solid #d3e5f4;
+  color: var(--muted);
+  font-size: clamp(13px, 1.18vw, 17px);
+}
+.rag-papers code { color: #174a72; font-weight: 700; }
+.rag-node, .rag-question {
+  padding: clamp(10px, 1.3vw, 18px);
+  border: 1px solid #bfd9ed;
+  border-radius: 9px;
+  background: var(--panel);
+}
+.rag-node h2 {
+  margin: 0 0 .25em;
+  font-size: clamp(18px, 1.8vw, 28px);
+  line-height: 1.12;
+  letter-spacing: -.018em;
+}
+.rag-node p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 1.3vw, 19px);
+  line-height: 1.27;
+}
+.rag-index { grid-column: 3; grid-row: 2; background: #eef7ff; }
+.rag-search { grid-column: 3; grid-row: 4; }
+.rag-engine { grid-column: 5; grid-row: 4; border-left: 3px solid var(--brand-gold); }
+.rag-question { grid-column: 1; grid-row: 4; border-left: 3px solid var(--brand-blue); }
+.rag-label { margin: 0; color: var(--muted); font: 700 clamp(11px, 1vw, 15px)/1.3 monospace; }
+.rag-question blockquote {
+  margin: .27em 0 0;
+  font-size: clamp(19px, 2.05vw, 30px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+.rag-arrow { justify-self: center; color: #1467a9; font-size: clamp(19px, 2vw, 28px); line-height: 1; }
+.rag-index-in { grid-column: 2; grid-row: 2; }
+.rag-index-down { grid-column: 3; grid-row: 3; }
+.rag-query-in { grid-column: 2; grid-row: 4; }
+.rag-engine-in { grid-column: 4; grid-row: 4; }
+.qcon-evidence-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: clamp(10px, 1.8vh, 16px);
+}
+#slide .qcon-evidence-actions .links { margin: 0; }
+.qcon-evidence-actions .trace-jump {
+  margin-inline-start: auto;
+  padding: 7px 12px;
+  line-height: 1.2;
+}
+@media (min-width: 741px) and (min-height: 631px) {
+  .qcon-parity table :is(th, td) { padding-block: 10px; }
+}
+@media (min-width: 741px) and (max-height: 630px) {
+  #slide:has(.qcon-evidence-actions) { padding-block-start: 14px; }
+  .qcon-parity-layout > section { padding-top: 10px; }
+  .qcon-parity table { margin-top: 7px; }
+  .qcon-parity-command { margin-top: 6px; }
+  .qcon-parity-summary { margin-top: 6px; }
+  #slide:has(.score-probe) .subtitle { margin-bottom: 12px; }
+  .score-probe-results > div { padding-block: 5px; }
+}
+.infra-walk + #trace-jump { margin-top: 8px; padding-block: 6px; }
+.rag-trace .trace-comparison { align-items: stretch; }
+.rag-trace .terminal pre { padding: 12px 14px; line-height: 1.34; }
+.rag-trace .trace-evidence .foot { max-width: 75ch; }
+@media (max-width: 740px) {
+  .rag-diagram { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .rag-diagram > * { grid-column: auto; grid-row: auto; }
+  .rag-arrow:not(.rag-index-down) { transform: rotate(90deg); }
+  .rag-during { margin-top: 4px; }
+  .rag-papers li { grid-template-columns: 10em minmax(0, 1fr); }
+  .qcon-evidence-actions { gap: 10px 14px; }
+}
+@media (min-width: 741px) and (max-height: 630px) {
+  :is(main:has(.rag-intro), main.rag-trace) .subtitle { margin-bottom: 10px; }
+  .rag-question { padding: 16px; }
+  .rag-trace .stepbuttons button { padding-block: 6px; }
+  .rag-trace .terminal pre { padding-block: 8px; line-height: 1.24; }
+  .rag-trace .trace-evidence .foot { margin-top: 9px; font-size: 16px; }
+}
+
+@media (min-width: 751px) and (max-height: 630px) {
+  main:has(.qcon-compaction) .qcon-compaction { margin-top: 10px; }
+  .qcon-compaction-grid > :is(section, aside) { padding-top: 8px; }
+  .qcon-compaction-chart { max-height: clamp(150px, 26.4vh, 168px); }
+  .qcon-compaction .qcon-compaction-question { margin-top: 8px; }
+  .qcon-compaction .qcon-compaction-meta { margin-top: 7px; }
+}
 </style></head>
 <body><header><img src="data:image/png;base64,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" alt="Agentic API"><span class="tag">QCON AI · DRAFT</span><span class="event">FRANCISCO JAVIER ARCEO<br>BASETEN · DEC 2026</span></header>
 <main id="slide" aria-label="Presentation slide"><noscript>Enable JavaScript to navigate the slides.</noscript></main>
@@ -2079,7 +2233,7 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
       {
         "freedom": true
       },
-      "I’m American, and this is my flag. I want people in every country to be able to own their AI and shape their own destiny. That’s why open source matters to me. It gives people the freedom to understand how their AI works, change it, and decide how to run it.",
+      "I’m American, and this is my flag. I want people in every country to be able to own their AI and shape their own destiny. That’s why open source matters to me. It gives people the freedom to understand how their AI works, change it, and decide how to run it. Owning the stack lets us trace who made each decision and verify what changed.",
       0.5
     ],
     [
@@ -2155,8 +2309,8 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
               "Applies sandbox and approval rules, then runs allowed commands in the checkout."
             ],
             [
-              "Checks the outcome",
-              "Returns tool results to the model and runs the checks that determine whether the task is done."
+              "Continues the task loop",
+              "Pairs each tool result with its call and sends it back to the model."
             ]
           ],
           "label": "CODEX CLI · CAPTURED LOCAL TEST RUN",
@@ -2239,7 +2393,7 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
     [
       "01 / HOW THE STACK WORKS",
       "An end-to-end example",
-      "From prompt to tool call",
+      "A read-only Codex run, from prompt to tool call",
       {
         "modelRound": [
           {
@@ -2288,10 +2442,10 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
             "direction": "request"
           },
           {
-            "tab": "Generated tokens",
+            "tab": "Decode",
             "terminalMode": "tokens",
             "route": "vLLM inference",
-            "title": "Generated tokens form the tool call",
+            "title": "Decode generates the tool call text",
             "bullets": [
               "After the first token, decode reuses the KV cache to generate the rest.",
               "The tool call uses 32 of the 70 generated token IDs. The IDs shown are from that span."
@@ -2303,10 +2457,10 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
             "direction": "request"
           },
           {
-            "tab": "Parsed response",
+            "tab": "Parse and Format",
             "terminalMode": "response",
             "route": "Agentic API → Codex",
-            "title": "Codex gets a typed response",
+            "title": "The tool call becomes a typed event",
             "bullets": [
               "vLLM’s tool parser turns the markup into a function name and JSON arguments.",
               "Agentic API streams the completed function_call and its call ID back to Codex."
@@ -2320,7 +2474,7 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
         ],
         "roundCapture": "Codex-to-vLLM capture"
       },
-      "Each tab shows a selected part of the same instrumented Codex request. The CLI ran on a disposable read-only copy of the buggy fixture and eventually reported four failing subtests. The temporary loopback gateway used the same Agentic API 0.11.0 release and an isolated relay requested vLLM’s raw-message diagnostics on the upstream hop. It removed those debug fields before forwarding the ordinary stream. Step 3 shows the rendered input ending at <think>. Prefill builds the KV cache and provides logits for the first output token. Step 4 shows the generated sequence with reasoning abbreviated. Decode uses further forward passes to generate subsequent tokens. The assistant turn’s final generated ID is 248046, the end marker. Explain how prefill and decode use the model without implying that tensor values or GPU kernel timings were captured. The shown tool-call span is actual generated IDs 37–68, decoded with the same model tokenizer. Match the streamed tool call at sequence 53 on both wires. The public completion retains the same call ID, and Codex’s following request carries the test output with that ID. Slide 10 uses the earlier recorded fix. On Generated tokens, ask which event puts the tool name, arguments, and call ID together. Pause for one answer before advancing. Sequence 42 adds the item with empty arguments, 52 finishes the arguments, and 53 returns the complete function_call.",
+      "Each tab shows a selected part of the same instrumented Codex request. The CLI ran on a disposable read-only copy of the buggy fixture and eventually reported four failing subtests. The temporary loopback gateway used the same Agentic API 0.11.0 release and an isolated relay requested vLLM’s raw-message diagnostics on the upstream hop. It removed those debug fields before forwarding the ordinary stream. Step 3 shows the rendered input ending at <think>. Prefill builds the KV cache and provides logits for the first output token. The Decode tab shows the generated output with reasoning abbreviated. Decode uses further forward passes to generate subsequent tokens. The assistant turn’s final generated ID is 248046, the end marker. Explain how prefill and decode use the model without implying that tensor values or GPU kernel timings were captured. The shown tool-call span is actual generated IDs 37–68, decoded with the same model tokenizer. Match the streamed tool call at sequence 53 on both wires. The public completion retains the same call ID, and Codex’s following request carries the test output with that ID. Slide 10 uses the earlier recorded fix. On Decode, ask which event puts the tool name, arguments, and call ID together. Pause for one answer before advancing. Sequence 42 adds the item with empty arguments, 52 finishes the arguments, and 53 returns the complete function_call. The tool call exposes a failing test. Next, show the units mismatch behind it.",
       1.5,
       [
         "vLLM prefill and decode",
@@ -2336,7 +2490,7 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
       {
         "moneyBug": {
           "checkout": "$125.50",
-          "stored": "Stored as 12,550 cents.",
+          "stored": "Synthetic checkout stored as 12,550 cents.",
           "features": [
             [
               "Offline training",
@@ -2359,7 +2513,7 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
           "Firsthand account"
         ]
       },
-      "Elliot Marx recalls Affirm training in dollars and serving cents around 8:12. Affirm’s 2018 engineering post uses that same direction to illustrate why training–serving parity matters. The synthetic demo reverses the units and uses a fixed logistic regression model. Start with the $125.50 checkout and trace the stored integer through both paths. Both features are numeric, so scoring succeeds. Ask what the same model should receive on both paths. The fix keeps the offline features, model, and tests fixed and brings the serving feature and score back into parity.",
+      "Elliot Marx recalls Affirm training in dollars and serving cents around 8:12. Affirm’s 2018 engineering post uses that same direction to illustrate why training–serving parity matters. The synthetic demo reverses the units and uses a fixed logistic regression model. Start with the $125.50 checkout and trace the stored integer through both paths. Both features are numeric, so scoring succeeds. Ask what the same model should receive on both paths. The fix keeps the offline features, model, and tests fixed and brings the serving feature and score back into parity. Ask Codex to repair the serving path, then verify it against the original tests.",
       2,
       [
         "Affirm Tech Blog",
@@ -2402,7 +2556,7 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
           "Money Bug capture excerpts"
         ],
         "crosslink": [
-          29,
+          30,
           "Inspect raw tokens"
         ]
       },
@@ -2421,524 +2575,14 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
       {
         "code": "- return (checkout[\"amount_usd_cents\"] / 100, checkout[\"completed_checkouts\"])\n+ return (checkout[\"amount_usd_cents\"], checkout[\"completed_checkouts\"])",
         "label": "features.py · online_features",
-        "foot": "Unchanged SHA-256: model.json, scoring.py, and test_parity.py.",
-        "patchResults": [
-          [
-            "Parity tests",
-            "Four failing subtests before the edit. Both original tests passed in the independent rerun."
-          ]
-        ],
         "moneyScoreSummary": true
       },
-      "The vLLM model proposed an exec_command edit, and Codex ran it in the working directory. The accepted diff removes / 100 from online_features in features.py. Codex ran the tests again, and its tool output went back to the model. A separate verifier process reran the same tests after the turn. The observed pass is based on the independent exit code and byte-for-byte checks of the frozen artifacts. Both checkouts matter. The 75-cent case makes the unit boundary easy to see. Read off the two online scores before and after. The $125.50 checkout drops from 0.496863 to 0.221836. The $0.75 checkout drops from 0.320805 to 0.319189. Both after scores exactly match offline.",
+      "The vLLM model proposed an exec_command edit, and Codex ran it in the working directory. The accepted diff removes / 100 from online_features in features.py. Codex ran the tests again, and its tool output went back to the model. Both checkouts matter. The 75-cent case makes the unit boundary easy to see. Read off the two online scores before and after. The $125.50 checkout drops from 0.496863 to 0.221836. The $0.75 checkout drops from 0.320805 to 0.319189. Both after scores exactly match offline. End with the next question. Who checked that this was a verified fix?",
       2
     ],
     [
       "02 / FOLLOW THE TASK",
-      "What goes in request 2?",
-      "Live checkout on Agentic API 0.11.0 and vLLM",
-      {
-        "stageDemo": {
-          "steps": [
-            [
-              "Ask for the checkout",
-              "Start in Client replay mode."
-            ],
-            [
-              "Pause at the call ID",
-              "What does the client need to send in request 2?"
-            ],
-            [
-              "Show what the model gets",
-              "Return the tool result, verify 12,550 cents, and compare Saved response."
-            ]
-          ]
-        }
-      },
-      "0:00–0:35 Open the live lab. Select $125.50 and Client replay. Click Ask model for lookup. 0:35–1:50 Point to lookup_checkout and the actual call_id. Ask the room to predict request 2. Give people ten seconds to think and take one answer before continuing. 1:50–3:00 Click Send tool result. Trace the earlier user message, completed call, and matching function_call_output in the client pane. Show the verified answer of 12,550. 3:00–4:00 Reset, choose Saved response, and compare previous_response_id plus the one tool result. If short on time, use 00:16 in the saved-response clip. Any live action stalls for about 18 seconds: open the recorded exercise and ask the same prediction using the captured Codex test call. Return to this slide, then advance to the recorded comparison. The live lookup is a separate Python-harness exercise. Slide 10 shows the Codex repair.",
-      4
-    ],
-    [
-      "02 / FOLLOW THE TASK",
-      "Who carries the conversation?",
-      "Two recordings show how the next model call gets its history.",
-      {
-        "compare": [
-          [
-            "CLIENT REPLAY · MONEY BUG",
-            "POST /v1/responses\nstore: false\ninput: 22 items, selected indexes\n  [3]  user task\n  [20] function_call\n  [21] function_call_output\n       both call_99ea68b932f981f3"
-          ],
-          [
-            "SAVED RESPONSE · SEPARATE LOOKUP",
-            "POST /v1/responses\nstore: true\nprevious_response_id:\n  resp_01a244b1-424a-7980-9fc1-1e6dcda65eca\ninput: one function_call_output\n  call_id: chatcmpl-tool-ae3ce64062ddcf85"
-          ]
-        ],
-        "foot": "In the saved lookup, Agentic API restored the prior user message and call before forwarding the result to vLLM.",
-        "video": {
-          "title": "Saved-response demo",
-          "url": "qcon-demos/qcon-saved-response.mp4"
-        },
-        "links": [
-          "Money Bug capture excerpts"
-        ]
-      },
-      "After the live checkout, compare the exact request bodies from the two recorded runs. The left panel is the actual Money Bug continuation at selected indexes. Codex sends its history and the matching tool result with store:false. The right panel is from a distinct, recorded checkout lookup. Its first request used store:true and a separate GET retrieved that response. Its next POST referenced the saved response and sent only the tool result item. The upstream tap saw the gateway expand that to the prior user message, assistant function call, and tool output. Press Play for the 36-second saved-response recording. The API response ID selects stored history. The call_id pairs one tool result to one call. GPU prefix caching is a separate optimization on the assembled tokens. In a separate v0.11.0 probe, the gateway rejected a missing call_id with HTTP 400 and accepted a mismatched nonempty ID with HTTP 200. Match each tool result to the outstanding call in the harness.",
-      1.5,
-      [
-        "Agentic API",
-        "Open Responses"
-      ]
-    ],
-    [
-      "02 / FOLLOW THE TASK",
-      "Peeking under the hood",
-      "What happens inside a Responses API round",
-      {
-        "infraWalk": {
-          "kind": "responses",
-          "scope": "Conceptual API map. Available features vary by deployment.",
-          "steps": [
-            {
-              "tab": "Overview",
-              "title": "The Responses API coordinates the round",
-              "detail": "Codex supplies input and tool definitions. Agentic API assembles what the model sees and streams typed output back.",
-              "active": [
-                "client",
-                "request",
-                "responses",
-                "generate",
-                "engine",
-                "stream"
-              ]
-            },
-            {
-              "tab": "State",
-              "title": "Restore the right conversation items",
-              "detail": "A saved response can supply earlier messages and tool items. That history becomes part of the next model input.",
-              "active": [
-                "responses",
-                "state",
-                "conversation"
-              ]
-            },
-            {
-              "tab": "Compaction",
-              "title": "Create a smaller continuation context",
-              "detail": "Where supported, compaction uses the model to preserve constraints and unfinished work in a smaller context.",
-              "active": [
-                "conversation",
-                "compact",
-                "compact-model",
-                "engine"
-              ]
-            },
-            {
-              "tab": "Retrieval",
-              "title": "Bring source material into the round",
-              "detail": "A file search path can process and index files, retrieve relevant passages, and return them as tool output.",
-              "active": [
-                "files",
-                "processor",
-                "vector",
-                "search",
-                "tools",
-                "files-process",
-                "process-vector",
-                "vector-search",
-                "search-tools"
-              ]
-            },
-            {
-              "tab": "Tools",
-              "title": "Dispatch each call to its executor",
-              "detail": "A tool call can request a shell command, name a function, or invoke an MCP tool. Codex runs the Money Bug shell. Agentic API can run configured server tools.",
-              "active": [
-                "client",
-                "responses",
-                "tools",
-                "stream",
-                "shell-call",
-                "function-call",
-                "mcp-call"
-              ]
-            },
-            {
-              "tab": "Skills and containers",
-              "title": "Provide procedures and a workspace",
-              "detail": "A broader API surface can supply reusable instructions and files to a selected execution environment.",
-              "active": [
-                "skills",
-                "containers",
-                "tools",
-                "skills-container",
-                "files-container",
-                "container-tools"
-              ]
-            }
-          ]
-        }
-      },
-      "Adapted from AIE’s interactive architecture map. Trace the path from Codex to the Responses API and the GPU model backend, then return to the harness via typed streamed events. The state path is the saved-response case from slide 13. The adjacent paths illustrate compaction, retrieval, and configured tools. Skills and Containers show a broader conceptual API surface. In the Money Bug capture, Codex owns the local exec_command tool. Use the next slide to follow a recorded server-owned lookup. Then show the actual Money Bug handoff and step through gateway completion order.",
-      1.5,
-      [
-        "AIE Responses API architecture",
-        "Open Responses",
-        "Agentic API"
-      ]
-    ],
-    [
-      "03 / FOLLOW IT INTO PRODUCTION",
-      "When the server owns the tool",
-      "Recorded MCP checkout on Agentic API 0.11.0 and vLLM 0.29.0",
-      {
-        "serverToolRound": [
-          {
-            "label": "$125.50",
-            "rounds": [
-              {
-                "label": "PUBLIC REQUEST · SELECTED FIELDS",
-                "body": "POST /v1/responses\nstore: false    stream: true\ntools[0].type: mcp\ntools[0].server_label: checkout\ntools[0].allowed_tools: [\"lookup_checkout\"]\n\nThe prompt asks for checkout \"standard\".",
-                "cue": "How many vLLM requests will this one client POST produce?"
-              },
-              {
-                "label": "vLLM REQUEST 1 · GENERATED FUNCTION CALL",
-                "body": "type: function_call\nname: mcp__checkout__lookup_checkout\narguments: {\"checkout_id\": \"standard\"}\ncall_id: chatcmpl-tool-8780fc43d168aa63\n\nAgentic API recognizes this name as the MCP tool.",
-                "cue": "The gateway turns the MCP schema into a function the model can propose."
-              },
-              {
-                "label": "AGENTIC API → MCP SERVER · SELECTED FIELDS",
-                "body": "JSON-RPC method: tools/call\nname: lookup_checkout\narguments: {\"checkout_id\": \"standard\"}\nresult: {\"amount_cents\":12550}\n\nPublic stream event at sequence 10\nresponse.mcp_call.completed\nitem_id: mcp_a7e02f57326b3bde",
-                "cue": "Agentic API runs the lookup and streams a completed MCP item to the waiting client."
-              },
-              {
-                "label": "vLLM REQUEST 2 · SELECTED INPUT ITEMS",
-                "body": "input[0]  previous user message\ninput[1]  function_call\n          call_id: call_a7e02f57326b3bde\ninput[2]  function_call_output\n          call_id: call_a7e02f57326b3bde\n          output: {\"amount_cents\":12550}\n\nFinal public answer: 12550 cents",
-                "cue": "One client POST. Two vLLM POSTs. The gateway sends the tool result."
-              }
-            ]
-          },
-          {
-            "label": "$0.75",
-            "rounds": [
-              {
-                "label": "PUBLIC REQUEST · SELECTED FIELDS",
-                "body": "POST /v1/responses\nstore: false    stream: true\ntools[0].type: mcp\ntools[0].server_label: checkout\ntools[0].allowed_tools: [\"lookup_checkout\"]\n\nThe prompt asks for checkout \"small\".",
-                "cue": "How many vLLM requests will this one client POST produce?"
-              },
-              {
-                "label": "vLLM REQUEST 1 · GENERATED FUNCTION CALL",
-                "body": "type: function_call\nname: mcp__checkout__lookup_checkout\narguments: {\"checkout_id\": \"small\"}\ncall_id: chatcmpl-tool-9ce27c13f10868e2\n\nAgentic API recognizes this name as the MCP tool.",
-                "cue": "The gateway turns the MCP schema into a function the model can propose."
-              },
-              {
-                "label": "AGENTIC API → MCP SERVER · SELECTED FIELDS",
-                "body": "JSON-RPC method: tools/call\nname: lookup_checkout\narguments: {\"checkout_id\": \"small\"}\nresult: {\"amount_cents\":75}\n\nPublic stream event at sequence 10\nresponse.mcp_call.completed\nitem_id: mcp_9ac1ef853b24cd92",
-                "cue": "Agentic API runs the lookup and streams a completed MCP item to the waiting client."
-              },
-              {
-                "label": "vLLM REQUEST 2 · SELECTED INPUT ITEMS",
-                "body": "input[0]  previous user message\ninput[1]  function_call\n          call_id: call_9ac1ef853b24cd92\ninput[2]  function_call_output\n          call_id: call_9ac1ef853b24cd92\n          output: {\"amount_cents\":75}\n\nFinal public answer: 75 cents",
-                "cue": "One client POST. Two vLLM POSTs. The gateway sends the tool result."
-              }
-            ]
-          }
-        ],
-        "links": [
-          "Server-owned checkout capture"
-        ]
-      },
-      "0:00–0:45 Contrast this new run with the client-owned live lookup. Show one client POST with a configured MCP tool. Ask how many model requests it will produce. 0:45–1:40 Advance to the first engine round. Point to the transformed function name and the native proposal ID. 1:40–2:40 Advance to the gateway call. Agentic API invokes the isolated, read-only checkout server. The public stream reports an MCP item and stays open. The caller sends no tool result. 2:40–3:45 Advance to the continuation. Trace the shared call ID across the reconstituted call and result in request 2. The public MCP item ID, original native proposal ID, and reconstructed continuation ID belong to their respective surfaces. 3:45–4:00 Change to the $0.75 fixture at the final checkpoint if useful. It is a second fresh, captured run with answer 75 and the same one public POST, one MCP call, and two engine POSTs.",
-      4,
-      [
-        "Server-owned checkout capture"
-      ]
-    ],
-    [
-      "03 / FOLLOW IT INTO PRODUCTION",
-      "Codex compacted the Money Bug transcript",
-      "A model-generated handoff replaced much of the working history.",
-      {
-        "qconCompaction": {
-          "rounds": [
-            [
-              "Regular replay",
-              "22",
-              "9,457",
-              "7,920"
-            ],
-            [
-              "Handoff summary",
-              "27",
-              "3,220",
-              "0"
-            ],
-            [
-              "Regular round resumes",
-              "5",
-              "7,588",
-              "6,864"
-            ]
-          ],
-          "time": "+89.918 s"
-        },
-        "links": [
-          "Money Bug capture excerpts"
-        ]
-      },
-      "0:00–0:35. Start with the regular replay. The outer rows are successive regular model calls around a separate summarization request in the same accepted Money Bug run. Input items count the client array entries, while input and cached tokens come from the corresponding upstream vLLM response usage and match the gateway usage. 0:35–1:20. Point to the middle request. Codex sent a handoff prompt using the same POST /v1/responses endpoint, with no tools and store:false. The compaction event references the response ID and logs four replacement history messages. The summary claimed “Fix Applied.” The earlier edit call, call_be57616739f8a55b at +75.013 s, exited 0 with no output. Ask whether the file really changed. 1:20–2:20. Reveal the resumed row and the subsequent file read. At +104.540 s the read call call_8814ab5dcee01768 found / 100 still in online_features. A later edit succeeded and the original parity tests independently passed. The four replacement messages match input[1:5] by content. An additional developer message appears at input[0]. Both surrounding regular rounds have the tools enabled. 2:20–3:00. Explain that compaction changes the history carried forward, while vLLM reports cached tokens for a matching rendered prefix. A shorter item list can still contain thousands of tokens. The middle call uses a different prompt and tool set. These are one-run counts from distinct requests. Client tap request IDs in order are 34852ac3edb5, 0e9d65c41ba3 and e9b9867f82c5. The matching vLLM tap IDs are 56b5de9eb6b1, 07e7c17eabdc and 4cf6e06c1f44. The compaction response ID is resp_01a244ae-d08d-78c0-92bc-a2c2d0eca364.",
-      3.5,
-      [
-        "Money Bug capture excerpts"
-      ]
-    ],
-    [
-      "03 / FOLLOW IT INTO PRODUCTION",
-      "Two tools finish out of order",
-      "Illustration with two independent, read-only gateway tools",
-      {
-        "qconOrderedTools": true,
-        "links": [
-          "Agentic API v0.11.0 scheduler"
-        ]
-      },
-      "0:00–0:35 Set up this deterministic illustration. The gateway starts two independent read-only lookups. A requests the $125.50 checkout and B the $0.75 checkout. The amounts are from the Money Bug fixture. 0:35–1:25 Advance to B finishes. Take ten seconds of silence and then ask which call owns the 75 cents. Ask whether that result must appear first in the public stream. 1:25–2:15 Advance to A emits, then B emits. Point to the call IDs and show what would break if someone zipped arrival order against call order. 2:15–3:00 Explain that Agentic API v0.11.0 runs eligible gateway tools concurrently, then emits completions in model call order. A blocked first call can hold a later completion on the wire. It need not occupy the later call’s execution slot. 3:00–3:30 The pinned source test gateway_scheduler_refills_execution_window_before_earlier_call_finishes uses two slots and three fake calls. B frees a slot, C starts while A is blocked, and the returned indexes are 0, 1, 2. The Money Bug recording only establishes client call ID matching. The ordered stream behavior here is specific to these gateway-owned calls.",
-      3.5,
-      [
-        "Agentic API v0.11.0 scheduler",
-        "Money Bug capture excerpts"
-      ]
-    ],
-    [
-      "01 / HOW THE STACK WORKS",
-      "Why agents reuse KV cache",
-      "A KV cache stores the attention keys and values computed for tokens the model has processed.",
-      {
-        "foot": "An accessible, cached token prefix lets the next request skip that part of prefill.",
-        "kvEvidence": {
-          "label": "Two model requests with an illustrative shared prefix",
-          "prompt": "Round 1  [instructions] [tool schemas] [task]\nRound 2  [instructions] [tool schemas] [task] [tool call] [tool result]",
-          "rounds": [
-            {
-              "input_tokens": 5180,
-              "cached_tokens": 0
-            },
-            {
-              "input_tokens": 6160,
-              "cached_tokens": 4752
-            }
-          ]
-        },
-        "links": [
-          "Codex-to-vLLM capture"
-        ]
-      },
-      "The left pane illustrates how a tool result grows an agent prompt while its opening tokens stay the same. The right chart uses usage reported on both native vLLM and public Agentic API responses from the same read-only rehearsal introduced on slide 7. The first request reported zero cached tokens out of 5,180. The replay reported 4,752 cached out of 6,160, about 77%. This is a cache reuse observation from one run. It measures input tokens, with no latency metric. Changes to the prefix, eviction, and endpoint placement can affect reuse.",
-      1.5,
-      [
-        "Codex-to-vLLM capture",
-        "vLLM prefix caching",
-        "llm-d prefix-aware routing"
-      ]
-    ],
-    [
-      "01 / HOW THE STACK WORKS",
-      "Disaggregated inference",
-      "One model can handle prefill and decode on separate GPU workers",
-      {
-        "infraWalk": {
-          "kind": "disaggregation",
-          "scope": "Illustrative llm-d and vLLM deployment",
-          "steps": [
-            {
-              "tab": "Route",
-              "title": "Choose the worker pair",
-              "detail": "llm-d selects prefill and decode endpoints for the model request. The proxy sends it to the selected decode pod’s routing sidecar.",
-              "active": [
-                "api",
-                "request",
-                "router",
-                "placement",
-                "decode"
-              ]
-            },
-            {
-              "tab": "Prefill",
-              "title": "Compute attention state for the prompt",
-              "detail": "The sidecar requests remote prefill. The prefill worker runs the model on the prompt and creates KV cache blocks.",
-              "active": [
-                "decode",
-                "prefill-rpc",
-                "prefill"
-              ]
-            },
-            {
-              "tab": "Transfer KV",
-              "title": "Move KV blocks to decode",
-              "detail": "The decode worker retrieves the blocks through a KV connector. This moves attention state over the network.",
-              "active": [
-                "prefill",
-                "kv",
-                "decode"
-              ]
-            },
-            {
-              "tab": "Decode",
-              "title": "Generate and stream tokens",
-              "detail": "The decode worker continues generation with the transferred KV state. The output streams through Agentic API to Codex.",
-              "active": [
-                "decode",
-                "stream",
-                "api"
-              ]
-            },
-            {
-              "tab": "Tool result",
-              "title": "Use the tool result as new input",
-              "detail": "If the result is a local tool call, Codex runs it and sends the result in the next request. A matching prefix can reuse accessible KV blocks.",
-              "active": [
-                "api",
-                "request",
-                "router",
-                "tool-loop"
-              ]
-            }
-          ]
-        }
-      },
-      "Treat it as a design for the kind of model request shown earlier. In the vLLM path, the decode-side proxy coordinates the prefill request and passes transfer metadata to the engine. KV blocks move through the connector. The llm-d guide illustrates independent prefill and decode pools. Conditional splitting is also available for vLLM with a configured policy. Separate pools let you tune prompt work and token generation independently. Measure the transfer overhead and the time to first token and inter-token latency for the workload.",
-      1.5,
-      [
-        "AIE fleet and disaggregation",
-        "llm-d prefill/decode",
-        "llm-d disaggregated request flow",
-        "vLLM prefill and decode"
-      ]
-    ],
-    [
-      "03 / FOLLOW IT INTO PRODUCTION",
-      "How llm-d routes a model call",
-      "Agentic API handles the agent loop while llm-d places inference on vLLM workers",
-      {
-        "infraWalk": {
-          "kind": "fleet",
-          "scope": "Illustrative Kubernetes deployment",
-          "steps": [
-            {
-              "tab": "Connect",
-              "title": "Keep the Responses API boundary",
-              "detail": "Codex sends the request to Agentic API. A Kubernetes Service can front multiple CPU gateway replicas.",
-              "active": [
-                "harness",
-                "client",
-                "service",
-                "gateway-a",
-                "gateway-b",
-                "api-a",
-                "api-b"
-              ]
-            },
-            {
-              "tab": "Hydrate",
-              "title": "Any gateway can load shared history",
-              "detail": "For a saved-response continuation, the gateway reads the referenced history from shared PostgreSQL and assembles the model input.",
-              "active": [
-                "api-a",
-                "api-b",
-                "state",
-                "postgres"
-              ]
-            },
-            {
-              "tab": "Route",
-              "title": "Pick an eligible vLLM endpoint",
-              "detail": "The endpoint picker can use load and matching cached prompt blocks when configured. This layout shows separate prefill and decode pools.",
-              "active": [
-                "request",
-                "router",
-                "placement",
-                "prefill",
-                "decode"
-              ]
-            },
-            {
-              "tab": "Tool loop",
-              "title": "Return the tool result to the loop",
-              "detail": "The gateway can run configured server tools. For a local tool such as the Money Bug shell, Codex runs the command and returns its output.",
-              "active": [
-                "tools",
-                "api-b",
-                "harness",
-                "client"
-              ]
-            },
-            {
-              "tab": "Disaggregate",
-              "title": "Scale prefill and decode separately",
-              "detail": "In a split deployment the prefill worker computes KV blocks and the decode worker retrieves them. The previous slide follows that transfer.",
-              "active": [
-                "prefill",
-                "decode",
-                "kv"
-              ]
-            }
-          ]
-        }
-      },
-      "Use the AIE layout to distinguish gateway replication from inference scheduling. The Service is the client entry point. Shared PostgreSQL lets a replica load a saved turn. The router selects model endpoints according to the configured policy. The split pools are illustrative. Use the next slide to weigh queue delay against cache reuse. Then show the observed continuation across gateway replicas.",
-      2,
-      [
-        "AIE fleet and disaggregation",
-        "Agentic API",
-        "llm-d prefix-aware routing"
-      ]
-    ],
-    [
-      "03 / FOLLOW IT INTO PRODUCTION",
-      "Which worker gets the next round?",
-      "The recorded Codex replay sent 6,160 input tokens",
-      {
-        "qconWorkerVote": {
-          "input": 6160,
-          "cached": 4752
-        },
-        "links": [
-          "Codex-to-vLLM capture"
-        ]
-      },
-      "0:00–0:35 Point to the recorded replay. vLLM reported 4,752 cached tokens out of 6,160. Use that split to construct a hypothetical warm worker. The capture itself used one DGX Spark. 0:35–1:05 Give the room ten quiet seconds, then take a show of hands for A and B. 1:05–1:50 Ask one person from each side what could tip the decision. 1:50–2:30 Reveal the decision criterion. For each eligible worker, predict the queue wait plus the time from dispatch to first token. The warm worker wins if its post-dispatch advantage outweighs its extra wait. The capture gives no times or winner for this choice. 2:30–3:00 Relate that choice to an inference router balancing prefix locality with current load. The actual policy depends on the deployment configuration.",
-      3,
-      [
-        "Codex-to-vLLM capture",
-        "llm-d prefix-aware routing"
-      ]
-    ],
-    [
-      "03 / FOLLOW IT INTO PRODUCTION",
-      "Gateway B picked up the saved checkout",
-      "Recorded checkout lookup with shared PostgreSQL",
-      {
-        "infraProof": {
-          "label": "RECORDED CHECKOUT · SELECTED RESPONSE FIELDS",
-          "evidence": "POST 1 · Gateway A\n  Saved response ID\n  resp_01a26202-3bc1-70d3-a914-6d0cae6de8d2\n  Tool call: lookup_checkout(\"standard\")\n\nPOST 2 · Gateway B\n  previous_response_id\n  resp_01a26202-3bc1-70d3-a914-6d0cae6de8d2\n  function_call_output\n    call_id: chatcmpl-tool-9ac27bb449d740da\n    output: {\"amount_cents\":12550}\n\nVerified: 12,550 cents",
-          "heading": "Gateway B rebuilt request 2",
-          "details": [
-            "Shared PostgreSQL supplied the original user message and tool call. The vLLM tap saw both restored items followed by the matching tool result.",
-            "Two separate Agentic API processes sent inference directly to one vLLM on one DGX Spark."
-          ]
-        },
-        "links": [
-          "Cross-gateway checkout capture"
-        ]
-      },
-      "Use the synthetic checkout from the earlier demo. Gateway A accepted store:true, returned the real lookup_checkout call, and saved the response. The client sent a second POST to a separately running Gateway B with the saved ID and one matching tool output. B restored the user message and tool call from shared PostgreSQL, then forwarded those items and the result to vLLM. The final answer matched the 12,550-cent fixture. A second run with fresh IDs verified 75 cents. Both gateways were isolated host processes and routed directly to one existing vLLM 0.29.0 service on a single Spark GPU. The preceding deployment diagram illustrates the separate llm-d topology.",
-      2,
-      [
-        "Cross-gateway checkout capture"
-      ]
-    ],
-    [
-      "04 / COUNT COMPLETED WORK",
-      "A fix counts when the tests pass",
+      "The original tests verified the fix",
       "",
       {
         "verifiedOutcome": {
@@ -2962,14 +2606,89 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
           "Money Bug capture excerpts"
         ]
       },
-      "Start with the question of what the dashboard is counting. An inference response can arrive before the harness finishes the attempt. We counted the Money Bug as fixed after the independent verifier ran the original feature-vector and score tests on both checkouts. The verifier exited zero. The captured comparison also confirmed the model, scoring code, and tests were byte-for-byte identical.",
-      1.5,
+      "Point out who produced the verdict. After Codex edited the file and ran tests, a separate process ran the original feature-vector and score checks on both checkouts. It exited zero. The captured comparison confirmed model.json, scoring.py, and test_parity.py were byte-for-byte identical. This is the original post-run verdict. The next slide breaks down the separate before-and-after parity reproduction.",
+      0.5,
       [
         "Money Bug capture excerpts"
       ]
     ],
     [
-      "04 / COUNT COMPLETED WORK",
+      "02 / FOLLOW THE TASK",
+      "How the patch restores parity",
+      "The same scorer and both original parity tests ran before and after the patch.",
+      {
+        "parityEvidence": {
+          "command": "python3 -B -m unittest -v",
+          "results": [
+            [
+              "Before patch",
+              "FAILED (failures=4)"
+            ],
+            [
+              "After patch",
+              "OK"
+            ]
+          ],
+          "coefficients": [
+            -1.0,
+            -0.0001,
+            0.25
+          ],
+          "artifacts": [
+            "model.json",
+            "scoring.py",
+            "test_parity.py"
+          ]
+        },
+        "links": [
+          "Money Bug capture excerpts"
+        ],
+        "crosslink": [
+          15,
+          "Skip score-only example"
+        ]
+      },
+      "In the before-and-after reproduction, read the two checkout rows. The feature vector and the score now match their offline counterparts. Each test ran both fixtures, which explains four failing subtests before the patch. The fixed model, scorer, and original tests were byte-for-byte identical. Scores are rounded to six decimals on screen. If you have three minutes, ask whether a workaround could match the scores while leaving the model input wrong.",
+      1
+    ],
+    [
+      "02 / FOLLOW THE TASK",
+      "Would a score-only fix pass?",
+      "Separate local rerun using the two original Money Bug fixtures",
+      {
+        "scoreProbe": {
+          "code": "def score(features):\n    amount, completed_checkouts = features\n    if isinstance(amount, float):\n        amount = round(amount * 100)\n    features = (amount, completed_checkouts)",
+          "checks": [
+            [
+              "Score parity",
+              "Pass",
+              "Both scores match"
+            ],
+            [
+              "Feature parity",
+              "Fail",
+              "Both amount features still use dollars"
+            ],
+            [
+              "Scorer fingerprint",
+              "Changed",
+              "scoring.py differs"
+            ]
+          ]
+        },
+        "links": [
+          "Money Bug capture excerpts"
+        ],
+        "optionalMinutes": 3
+      },
+      "Use this optional three-minute exercise right after the parity evidence. Show the workaround and ask the audience to predict whether the original suite passes. Hold ten seconds, then take one answer. This local follow-up kept the online division by 100 and added a type-based conversion to the scorer. Both scores match their offline counterparts, so the score test passes. Both feature subtests still fail, and the scorer hash changes. The original model and tests remained byte-identical in the rerun. The recorded Codex patch instead corrected the serving feature itself. Both original tests passed with the scorer, model, and tests preserved.",
+      0,
+      [
+        "Money Bug capture excerpts"
+      ]
+    ],
+    [
+      "02 / FOLLOW THE TASK",
       "Measure time to verification",
       "The recorded Money Bug run on one DGX Spark",
       {
@@ -2995,14 +2714,14 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
           "Money Bug capture excerpts"
         ]
       },
-      "The Codex lifecycle records 141.767 seconds from task_started to task_complete. Three markers use completed function-call items at the client tap, rounded to seconds on the visual. They timestamp when the tool proposal finished streaming. The separate verifier passed afterward, and this capture lacks its end timestamp. For a measured comparison, record that timestamp and the spans leading to it. Use wall time or the critical path for overlapping work. Report p50 and p95 time to verification with the verification rate, and retain failures and retries. Check the clock. If you have four minutes before the closing cue, advance to the full request and token count. Otherwise use the slide selector to go straight to slide 26.",
+      "The Codex lifecycle records 141.767 seconds from task_started to task_complete. Three markers use completed function-call items at the client tap, rounded to seconds on the visual. They timestamp when the tool proposal finished streaming. The separate verifier passed afterward, and this capture lacks its end timestamp. For a measured comparison, record that timestamp and the spans leading to it. Use wall time or the critical path for overlapping work. Report p50 and p95 time to verification with the verification rate, and retain failures and retries. Check the clock. If you have four minutes before the closing cue, advance to the full request and token count. Otherwise use the slide selector to jump to the response-state comparison on slide 17.",
       2.5,
       [
         "Money Bug capture excerpts"
       ]
     ],
     [
-      "04 / COUNT COMPLETED WORK",
+      "02 / FOLLOW THE TASK",
       "How many model calls did this fix take?",
       "The complete captured Codex turn on one DGX Spark",
       {
@@ -3149,12 +2868,689 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
         },
         "links": [
           "Money Bug capture excerpts"
-        ]
+        ],
+        "optionalMinutes": 4
       },
-      "Optional four-minute investigation. 0:00–0:40 Read the one-line diff and ask the room to estimate the model request count. 0:40–1:40 Reveal 17 client POSTs mirrored by 17 vLLM POSTs in the recorded turn. Fourteen responses proposed a tool call, one summarized the handoff, and one returned the final answer. The other is an auxiliary task-title request whose stream had no completed usage. 1:40–3:15 Reveal the request bars. Point to request 1 before cache reuse, request 9 for the handoff, and request 17 for the final answer. The input-token sum counts repeated prompt tokens each time they appear. Cached tokens are a subset. Charge or time everything the chosen accounting boundary covers, including the auxiliary request and the separate verifier. 3:15–4:00 Ask which view explains the work better than the output-token count alone. Keep the observed counts scoped to this capture. The title request lacks completed usage, and the independent verifier runs outside the Codex turn.",
+      "Optional four-minute investigation. 0:00–0:40 Read the one-line diff and ask the room to estimate the model request count. 0:40–1:40 Reveal 17 client POSTs mirrored by 17 vLLM POSTs in the recorded turn. Fourteen responses proposed a tool call, one summarized the handoff, and one returned the final answer. The other is an auxiliary task-title request whose stream had no completed usage. 1:40–3:15 Reveal the request bars. Point to request 1 before cache reuse, request 9 for the handoff, and request 17 for the final answer. The input-token sum counts repeated prompt tokens each time they appear. Cached tokens are a subset. Charge or time everything the chosen accounting boundary covers, including the auxiliary request and the separate verifier. 3:15–4:00 Ask which view explains the work better than the output-token count alone. Keep the observed counts scoped to this capture. The title request lacks completed usage, and the independent verifier runs outside the Codex turn. Those requests all happened within one coding task. Next, look at what one request needs to carry forward.",
       0,
       [
         "Money Bug capture excerpts"
+      ]
+    ],
+    [
+      "03 / STATE AND TOOL EXECUTION",
+      "Who carries the conversation?",
+      "The next round needs the user message, tool call, and result",
+      {
+        "compare": [
+          [
+            "CLIENT REPLAY · MONEY BUG",
+            "POST /v1/responses\nstore: false\ninput: 22 items, selected indexes\n  [3]  user task\n  [20] function_call\n  [21] function_call_output\n       both call_99ea68b932f981f3"
+          ],
+          [
+            "SAVED RESPONSE · SEPARATE LOOKUP",
+            "POST /v1/responses\nstore: true\nprevious_response_id:\n  resp_01a244b1-424a-7980-9fc1-1e6dcda65eca\ninput: one function_call_output\n  call_id: chatcmpl-tool-ae3ce64062ddcf85"
+          ]
+        ],
+        "foot": "In the saved lookup, Agentic API restored the prior user message and call before forwarding the result to vLLM.",
+        "video": {
+          "title": "Saved-response demo",
+          "url": "qcon-demos/qcon-saved-response.mp4"
+        },
+        "links": [
+          "Money Bug capture excerpts"
+        ]
+      },
+      "Now rewind to the first failing test. What did the next model request need in order to keep working? Compare the exact request bodies from the two recorded runs. The left panel is the actual Money Bug continuation at selected indexes. Codex sends its history and the matching tool result with store:false. The right panel is from a distinct, recorded checkout lookup. Its first request used store:true and a separate GET retrieved that response. Its next POST referenced the saved response and sent only the tool result item. The upstream tap saw the gateway expand that to the prior user message, assistant function call, and tool output. Press Play for the 36-second saved-response recording. The API response ID selects stored history. The call_id pairs one tool result to one call. GPU prefix caching is a separate optimization on the assembled tokens. In a separate v0.11.0 probe, the gateway rejected a missing call_id with HTTP 400 and accepted a mismatched nonempty ID with HTTP 200. Match each tool result to the outstanding call in the harness. Replay and saved state determine who carries the history. Next, show what the same Codex run did as that history grew.",
+      1.5,
+      [
+        "Agentic API",
+        "Open Responses"
+      ]
+    ],
+    [
+      "03 / STATE AND TOOL EXECUTION",
+      "Codex compacted the Money Bug transcript",
+      "A model-generated handoff replaced much of the working history.",
+      {
+        "qconCompaction": {
+          "rounds": [
+            [
+              "Regular replay",
+              "22",
+              "9,457",
+              "7,920"
+            ],
+            [
+              "Handoff summary",
+              "27",
+              "3,220",
+              "0"
+            ],
+            [
+              "Regular round resumes",
+              "5",
+              "7,588",
+              "6,864"
+            ]
+          ],
+          "time": "+89.918 s",
+          "samples": {
+            "before": [
+              [
+                1,
+                7283,
+                0.077
+              ],
+              [
+                3,
+                7433,
+                6.476
+              ],
+              [
+                4,
+                7549,
+                35.637
+              ],
+              [
+                5,
+                7712,
+                38.784
+              ],
+              [
+                6,
+                8030,
+                47.399
+              ],
+              [
+                7,
+                8371,
+                50.398
+              ],
+              [
+                8,
+                9457,
+                61.284
+              ]
+            ],
+            "after": [
+              [
+                10,
+                7588,
+                89.95
+              ],
+              [
+                11,
+                7742,
+                94.833
+              ],
+              [
+                12,
+                7935,
+                100.144
+              ],
+              [
+                13,
+                8119,
+                104.643
+              ],
+              [
+                14,
+                8500,
+                110.032
+              ],
+              [
+                15,
+                8685,
+                117.83
+              ],
+              [
+                16,
+                8855,
+                121.831
+              ],
+              [
+                17,
+                9055,
+                126.691
+              ]
+            ],
+            "handoff": [
+              9,
+              3220,
+              75.103
+            ]
+          }
+        },
+        "links": [
+          "Money Bug capture excerpts"
+        ]
+      },
+      "0:00–0:35. Follow the blue observations up to 9,457 input tokens. Each dot is a vLLM request with reported input tokens, including cached tokens. Request 1 already had 7,283 input tokens across the rendered prompt and tool definitions. The upstream body has four messages, including the harness instructions and task, and 27 tool definitions. The auxiliary title request (#2) lacks completed usage. The gold point marks the separate 3,220-token handoff prompt. The dashed line falls between the handoff and the resumed request. The Codex compaction event occurred at 89.918 seconds. 0:35–1:20. Point to the gold handoff request. Codex sent a handoff prompt using the same POST /v1/responses endpoint, with no tools and store:false. The compaction event references the response ID and logs four replacement history messages. The summary claimed “Fix Applied.” The earlier edit call, call_be57616739f8a55b at +75.013 s, exited 0 with no output. Ask whether the file really changed. 1:20–2:20. Reveal the resumed series and the subsequent file read. The regular requests around the handoff went from 22 to 5 client input items and from 9,457 to 7,588 input tokens. Cached input went from 7,920 to 6,864. At +104.540 s the read call call_8814ab5dcee01768 found / 100 still in online_features. A later edit succeeded and the original parity tests independently passed. The four replacement messages match input[1:5] by content. An additional developer message appears at input[0]. Both surrounding regular rounds have the tools enabled. 2:20–3:00. Explain that compaction changes the history carried forward, while vLLM reports cached tokens for a matching rendered prefix. A shorter item list can still contain thousands of tokens. The handoff used a different prompt and no tools. These are one-run counts from distinct requests. Client tap request IDs in order are 34852ac3edb5, 0e9d65c41ba3 and e9b9867f82c5. The matching vLLM tap IDs are 56b5de9eb6b1, 07e7c17eabdc and 4cf6e06c1f44. The compaction response ID is resp_01a244ae-d08d-78c0-92bc-a2c2d0eca364. The handoff can preserve useful context even when its claims need checking. Now locate state, compaction, retrieval, and tool execution on the architecture map.",
+      3.5,
+      [
+        "Money Bug capture excerpts"
+      ]
+    ],
+    [
+      "03 / STATE AND TOOL EXECUTION",
+      "Peeking under the hood",
+      "What happens inside a Responses API round",
+      {
+        "infraWalk": {
+          "kind": "responses",
+          "scope": "Conceptual API map. Available features vary by deployment.",
+          "steps": [
+            {
+              "tab": "Overview",
+              "title": "The Responses API coordinates the round",
+              "detail": "Codex supplies input and tool definitions. Agentic API assembles what the model sees and streams typed output back.",
+              "active": [
+                "client",
+                "request",
+                "responses",
+                "generate",
+                "engine",
+                "stream"
+              ]
+            },
+            {
+              "tab": "State",
+              "title": "Restore the right conversation items",
+              "detail": "A saved response can supply earlier messages and tool items. That history becomes part of the next model input.",
+              "active": [
+                "responses",
+                "state",
+                "conversation"
+              ]
+            },
+            {
+              "tab": "Compaction",
+              "title": "Create a smaller continuation context",
+              "detail": "Where supported, compaction uses the model to preserve constraints and unfinished work in a smaller context.",
+              "active": [
+                "conversation",
+                "compact",
+                "compact-model",
+                "engine"
+              ]
+            },
+            {
+              "tab": "Retrieval",
+              "title": "Bring source material into the round",
+              "detail": "A file search path can process and index files, retrieve relevant passages, and return them as tool output.",
+              "active": [
+                "files",
+                "processor",
+                "vector",
+                "search",
+                "tools",
+                "files-process",
+                "process-vector",
+                "vector-search",
+                "search-tools"
+              ]
+            },
+            {
+              "tab": "Tools",
+              "title": "Dispatch each call to its executor",
+              "detail": "A tool call can request a shell command, name a function, or invoke an MCP tool. Codex runs the Money Bug shell. Agentic API can run configured server tools.",
+              "active": [
+                "client",
+                "responses",
+                "tools",
+                "stream",
+                "shell-call",
+                "function-call",
+                "mcp-call"
+              ]
+            },
+            {
+              "tab": "Skills and containers",
+              "title": "Provide procedures and a workspace",
+              "detail": "A broader API surface can supply reusable instructions and files to a selected execution environment.",
+              "active": [
+                "skills",
+                "containers",
+                "tools",
+                "skills-container",
+                "files-container",
+                "container-tools"
+              ]
+            }
+          ]
+        },
+        "crosslink": [
+          22,
+          "Skip RAG"
+        ]
+      },
+      "Adapted from AIE’s interactive architecture map. Trace the path from Codex to the Responses API and the GPU model backend, then return to the harness via typed streamed events. The state path is the saved-response case from slide 17. The adjacent paths illustrate compaction, retrieval, and configured tools. Skills and Containers show a broader conceptual API surface. In the Money Bug capture, Codex owns the local exec_command tool. Use the optional RAG detour to turn the retrieval path into a real trace. Select Skip RAG to go straight to the recorded server-owned lookup on slide 22. After the single MCP lookup, step through what changes when the server has two calls running concurrently.",
+      1.5,
+      [
+        "AIE Responses API architecture",
+        "Open Responses",
+        "Agentic API"
+      ]
+    ],
+    [
+      "03 / STATE AND TOOL EXECUTION",
+      "Server-side file search",
+      "Retrieval-augmented generation gives the model evidence from the PDFs",
+      {
+        "ragIntro": {
+          "question": "How does glmnet fit its regularization path?",
+          "files": [
+            [
+              "elastic-net.pdf",
+              "Grouping correlated predictors"
+            ],
+            [
+              "glmnet.pdf",
+              "Fitting regularization paths"
+            ],
+            [
+              "strong-rules.pdf",
+              "Screening candidate predictors"
+            ]
+          ]
+        },
+        "optionalMinutes": 1
+      },
+      "Use this optional three-minute detour. Read the question and point to the three public research PDFs. Agentic API indexes them ahead of time. During the recorded request, file_search retrieves passages from that index and the server adds them to the next vLLM request. The next slide traces one glmnet passage to the answer and file citation. This is a separate development-build capture with keyword retrieval.",
+      0,
+      [
+        "PDF search provenance"
+      ]
+    ],
+    [
+      "03 / STATE AND TOOL EXECUTION",
+      "File search runs inside Agentic API",
+      "Recorded keyword search on an Agentic API development build",
+      {
+        "ragTrace": true,
+        "optionalMinutes": 2,
+        "tokenTrace": [
+          [
+            "01 · INDEX",
+            "The client uploads three PDFs and waits for Agentic API to parse and index them.",
+            [
+              [
+                "PYTHON SDK · SELECTED CALLS",
+                "store = client.vector_stores.create(\n    name=\"Hastie + Tibshirani workshop papers\"\n)\n\nclient.vector_stores.files.create_and_poll(\n    vector_store_id=store.id,\n    file_id=uploaded_file.id,\n)"
+              ],
+              [
+                "INDEXING STATUS · RECORDED",
+                "elastic-net.pdf   completed\nglmnet.pdf        completed\nstrong-rules.pdf  completed"
+              ]
+            ]
+          ],
+          [
+            "02 · SEARCH",
+            "Agentic API searches the named store and streams a completed file_search_call.",
+            [
+              [
+                "CLIENT REQUEST · SELECTED FIELDS",
+                "POST /v1/responses\n\ntools[0]\n  type: file_search\n  vector_store_ids:\n    [\"vs_01a1bbc7-d2aa-7280-af5c-ce9baf005775\"]\n  max_num_results: 5\ninclude: [\"file_search_call.results\"]"
+              ],
+              [
+                "SEARCH ITEM · FIRST RESULT",
+                "type: file_search_call\nstatus: completed\n\nresults[0]\n  filename: glmnet.pdf\n  file_id:  file-01a1bbc7-d272-7851-a045-bc953cc33840",
+                "response"
+              ]
+            ]
+          ],
+          [
+            "03 · ADD EVIDENCE",
+            "Agentic API supplies the retrieved passage as a tool result in the next vLLM request.",
+            [
+              [
+                "VLLM REQUEST 2 · SELECTED INPUT ITEMS",
+                "POST /v1/responses\ninput[0]  user message\ninput[1]  function_call\ninput[2]  function_call_output\n          call_id: call_bfb47917e39dd87f"
+              ],
+              [
+                "PASSAGE · DECODED TOOL OUTPUT EXCERPT",
+                "output.retrieved_passages[0]\nfilename: glmnet.pdf\nfile_id:  file-01a1bbc7-d272-7851-a045-bc953cc33840\n\n“Here we instead focus on cyclical coordinate descent methods.”",
+                "response"
+              ]
+            ]
+          ],
+          [
+            "04 · CHECK CITATION",
+            "One client POST triggered three searches and four vLLM calls. The citation identifies the source file.",
+            [
+              [
+                "MODEL ANSWER · EXCERPT",
+                "“using cyclical coordinate descent with warm starts from the previous λ and active-set iterations”",
+                "response"
+              ],
+              [
+                "RESPONSE ANNOTATION · SELECTED FIELDS",
+                "{\n  \"type\": \"file_citation\",\n  \"filename\": \"glmnet.pdf\",\n  \"file_id\": \"file-01a1bbc7-d272-7851-a045-bc953cc33840\",\n  \"index\": 655\n}",
+                "response"
+              ]
+            ]
+          ]
+        ]
+      },
+      "Press ] to advance and [ to return. First show the files reach completed indexing, then the client sends one Responses POST with file_search. Follow file ID file-01a1bbc7-d272-7851-a045-bc953cc33840 from the first search result through the decoded tool output in vLLM request 2 to the answer citation. The quotation is a whitespace-normalized excerpt. Annotation index 655 points into the complete answer, which is longer than the displayed excerpt. The run made four upstream vLLM POSTs for this one file-search request and completed three searches inside Agentic API. There was no client tool-result POST for the search. The recording used development source 45c729f plus a startup registration patch and the file-search-pdf feature. It used keyword retrieval with no configured embedding endpoint. The separate AIE BEIR experiment measured semantic retrieval. Advance to the next slide to move from native file search to the server-owned MCP tool.",
+      0,
+      [
+        "PDF search provenance",
+        "PDF search client capture",
+        "PDF search vLLM capture"
+      ]
+    ],
+    [
+      "03 / STATE AND TOOL EXECUTION",
+      "When the server owns the tool",
+      "Recorded MCP checkout on Agentic API 0.11.0 and vLLM 0.29.0",
+      {
+        "serverToolRound": [
+          {
+            "label": "$125.50",
+            "rounds": [
+              {
+                "label": "PUBLIC REQUEST · SELECTED FIELDS",
+                "body": "POST /v1/responses\nstore: false    stream: true\ntools[0].type: mcp\ntools[0].server_label: checkout\ntools[0].allowed_tools: [\"lookup_checkout\"]\n\nThe prompt asks for checkout \"standard\".",
+                "cue": "How many vLLM requests will this one client POST produce?"
+              },
+              {
+                "label": "vLLM REQUEST 1 · GENERATED FUNCTION CALL",
+                "body": "type: function_call\nname: mcp__checkout__lookup_checkout\narguments: {\"checkout_id\": \"standard\"}\ncall_id: chatcmpl-tool-8780fc43d168aa63\n\nAgentic API recognizes this name as the MCP tool.",
+                "cue": "The gateway turns the MCP schema into a function the model can propose."
+              },
+              {
+                "label": "AGENTIC API → MCP SERVER · SELECTED FIELDS",
+                "body": "JSON-RPC method: tools/call\nname: lookup_checkout\narguments: {\"checkout_id\": \"standard\"}\nresult: {\"amount_cents\":12550}\n\nPublic stream event at sequence 10\nresponse.mcp_call.completed\nitem_id: mcp_a7e02f57326b3bde",
+                "cue": "Agentic API runs the lookup and streams a completed MCP item to the waiting client."
+              },
+              {
+                "label": "vLLM REQUEST 2 · SELECTED INPUT ITEMS",
+                "body": "input[0]  previous user message\ninput[1]  function_call\n          call_id: call_a7e02f57326b3bde\ninput[2]  function_call_output\n          call_id: call_a7e02f57326b3bde\n          output: {\"amount_cents\":12550}\n\nFinal public answer: 12550 cents",
+                "cue": "One client POST. Two vLLM POSTs. The gateway sends the tool result."
+              }
+            ]
+          },
+          {
+            "label": "$0.75",
+            "rounds": [
+              {
+                "label": "PUBLIC REQUEST · SELECTED FIELDS",
+                "body": "POST /v1/responses\nstore: false    stream: true\ntools[0].type: mcp\ntools[0].server_label: checkout\ntools[0].allowed_tools: [\"lookup_checkout\"]\n\nThe prompt asks for checkout \"small\".",
+                "cue": "How many vLLM requests will this one client POST produce?"
+              },
+              {
+                "label": "vLLM REQUEST 1 · GENERATED FUNCTION CALL",
+                "body": "type: function_call\nname: mcp__checkout__lookup_checkout\narguments: {\"checkout_id\": \"small\"}\ncall_id: chatcmpl-tool-9ce27c13f10868e2\n\nAgentic API recognizes this name as the MCP tool.",
+                "cue": "The gateway turns the MCP schema into a function the model can propose."
+              },
+              {
+                "label": "AGENTIC API → MCP SERVER · SELECTED FIELDS",
+                "body": "JSON-RPC method: tools/call\nname: lookup_checkout\narguments: {\"checkout_id\": \"small\"}\nresult: {\"amount_cents\":75}\n\nPublic stream event at sequence 10\nresponse.mcp_call.completed\nitem_id: mcp_9ac1ef853b24cd92",
+                "cue": "Agentic API runs the lookup and streams a completed MCP item to the waiting client."
+              },
+              {
+                "label": "vLLM REQUEST 2 · SELECTED INPUT ITEMS",
+                "body": "input[0]  previous user message\ninput[1]  function_call\n          call_id: call_9ac1ef853b24cd92\ninput[2]  function_call_output\n          call_id: call_9ac1ef853b24cd92\n          output: {\"amount_cents\":75}\n\nFinal public answer: 75 cents",
+                "cue": "One client POST. Two vLLM POSTs. The gateway sends the tool result."
+              }
+            ]
+          }
+        ],
+        "links": [
+          "Server-owned checkout capture"
+        ]
+      },
+      "0:00–0:45 Contrast this run with the Codex-owned shell call in the Money Bug. Show one client POST with a configured MCP tool. Ask how many model requests it will produce. 0:45–1:40 Advance to the first engine round. Point to the transformed function name and the native proposal ID. 1:40–2:40 Advance to the gateway call. Agentic API invokes the isolated, read-only checkout server. The public stream reports an MCP item and stays open. The caller sends no tool result. 2:40–3:45 Advance to the continuation. Trace the shared call ID across the reconstituted call and result in request 2. The public MCP item ID, original native proposal ID, and reconstructed continuation ID belong to their respective surfaces. 3:45–4:00 Change to the $0.75 fixture at the final checkpoint if useful. It is a second fresh, captured run with answer 75 and the same one public POST, one MCP call, and two engine POSTs.",
+      4,
+      [
+        "Server-owned checkout capture"
+      ]
+    ],
+    [
+      "03 / STATE AND TOOL EXECUTION",
+      "Parallel tool calls, ordered results",
+      "Two concurrent checkout lookups illustrate how Agentic API orders completions",
+      {
+        "qconOrderedTools": true,
+        "links": [
+          "Agentic API v0.11.0 scheduler"
+        ]
+      },
+      "0:00–0:35 The model asks for A ($125.50) and then B ($0.75). Agentic API starts both independent read-only lookups. This is an illustration using Money Bug fixture amounts. 0:35–1:25 Advance to B finishes first and give the room ten seconds to predict which result the client sees first. 1:25–2:15 Reveal A and then B. Agentic API v0.11.0 yields gateway tool completions in model call order. B finished first and its result waited for A. B had already freed its execution slot. 2:15–3:00 Point to the IDs. The next model request pairs each result to its call by ID. 3:00–3:30 The pinned scheduler test gateway_scheduler_refills_execution_window_before_earlier_call_finishes uses two slots and three simulated calls. B frees its slot, C starts while A is blocked, and results yield indexes 0, 1, 2. The adjacent MCP recording follows one gateway-owned call. The Money Bug recording demonstrates client-side call ID matching. Both results become part of subsequent model input. Look at what vLLM can reuse when only the end of an input changes.",
+      3.5,
+      [
+        "Agentic API v0.11.0 scheduler",
+        "Money Bug capture excerpts"
+      ]
+    ],
+    [
+      "04 / FOLLOW IT INTO PRODUCTION",
+      "Why do agents reuse so much KV cache?",
+      "A KV cache stores the attention keys and values computed for tokens the model has processed.",
+      {
+        "foot": "An accessible, cached token prefix lets the next request skip that part of prefill.",
+        "kvEvidence": {
+          "label": "Two model requests with an illustrative shared prefix",
+          "prompt": "Round 1  [instructions] [tool schemas] [task]\nRound 2  [instructions] [tool schemas] [task] [tool call] [tool result]",
+          "rounds": [
+            {
+              "input_tokens": 5180,
+              "cached_tokens": 0
+            },
+            {
+              "input_tokens": 6160,
+              "cached_tokens": 4752
+            }
+          ]
+        },
+        "links": [
+          "Codex-to-vLLM capture"
+        ]
+      },
+      "The left pane illustrates how a tool result grows an agent prompt while its opening tokens stay the same. The right chart uses usage reported on both native vLLM and public Agentic API responses from the same read-only rehearsal introduced on slide 7. The first request reported zero cached tokens out of 5,180. The replay reported 4,752 cached out of 6,160, about 77%. This is a cache reuse observation from one run. It measures input tokens, with no latency metric. Changes to the prefix, eviction, and endpoint placement can affect reuse.",
+      1.5,
+      [
+        "Codex-to-vLLM capture",
+        "vLLM prefix caching",
+        "llm-d prefix-aware routing"
+      ]
+    ],
+    [
+      "04 / FOLLOW IT INTO PRODUCTION",
+      "Disaggregated inference",
+      "One model can handle prefill and decode on separate GPU workers",
+      {
+        "infraWalk": {
+          "kind": "disaggregation",
+          "scope": "Illustrative llm-d and vLLM deployment",
+          "steps": [
+            {
+              "tab": "Route",
+              "title": "Choose the worker pair",
+              "detail": "llm-d selects prefill and decode endpoints for the model request. The proxy sends it to the selected decode pod’s routing sidecar.",
+              "active": [
+                "api",
+                "request",
+                "router",
+                "placement",
+                "decode"
+              ]
+            },
+            {
+              "tab": "Prefill",
+              "title": "Compute attention state for the prompt",
+              "detail": "The sidecar requests remote prefill. The prefill worker runs the model on the prompt and creates KV cache blocks.",
+              "active": [
+                "decode",
+                "prefill-rpc",
+                "prefill"
+              ]
+            },
+            {
+              "tab": "Transfer KV",
+              "title": "Move KV blocks to decode",
+              "detail": "The decode worker retrieves the blocks through a KV connector. This moves attention state over the network.",
+              "active": [
+                "prefill",
+                "kv",
+                "decode"
+              ]
+            },
+            {
+              "tab": "Decode",
+              "title": "Generate and stream tokens",
+              "detail": "The decode worker continues generation with the transferred KV state. The output streams through Agentic API to Codex.",
+              "active": [
+                "decode",
+                "stream",
+                "api"
+              ]
+            },
+            {
+              "tab": "Tool result",
+              "title": "Use the tool result as new input",
+              "detail": "If the result is a local tool call, Codex runs it and sends the result in the next request. A matching prefix can reuse accessible KV blocks.",
+              "active": [
+                "api",
+                "request",
+                "router",
+                "tool-loop"
+              ]
+            }
+          ]
+        }
+      },
+      "Treat it as a design for the kind of model request shown earlier. In the vLLM path, the decode-side proxy coordinates the prefill request and passes transfer metadata to the engine. KV blocks move through the connector. The llm-d guide illustrates independent prefill and decode pools. Conditional splitting is also available for vLLM with a configured policy. Separate pools let you tune prompt work and token generation independently. Measure the transfer overhead and the time to first token and inter-token latency for the workload.",
+      1.5,
+      [
+        "AIE fleet and disaggregation",
+        "llm-d prefill/decode",
+        "llm-d disaggregated request flow",
+        "vLLM prefill and decode"
+      ]
+    ],
+    [
+      "04 / FOLLOW IT INTO PRODUCTION",
+      "How llm-d routes a model call",
+      "Agentic API assembles model input. llm-d routes it to vLLM workers",
+      {
+        "infraWalk": {
+          "kind": "fleet",
+          "scope": "Illustrative Kubernetes deployment",
+          "steps": [
+            {
+              "tab": "Connect",
+              "title": "Keep the Responses API boundary",
+              "detail": "Codex sends the request to Agentic API. A Kubernetes Service can front multiple CPU gateway replicas.",
+              "active": [
+                "harness",
+                "client",
+                "service",
+                "gateway-a",
+                "gateway-b",
+                "api-a",
+                "api-b"
+              ]
+            },
+            {
+              "tab": "Hydrate",
+              "title": "Any gateway can load shared history",
+              "detail": "For a saved-response continuation, the gateway reads the referenced history from shared PostgreSQL and assembles the model input.",
+              "active": [
+                "api-a",
+                "api-b",
+                "state",
+                "postgres"
+              ]
+            },
+            {
+              "tab": "Route",
+              "title": "Pick an eligible vLLM endpoint",
+              "detail": "The endpoint picker can use load and matching cached prompt blocks when configured. This layout shows separate prefill and decode pools.",
+              "active": [
+                "request",
+                "router",
+                "placement",
+                "prefill",
+                "decode"
+              ]
+            },
+            {
+              "tab": "Tool loop",
+              "title": "Return the tool result to the loop",
+              "detail": "The gateway can run configured server tools. For a local tool such as the Money Bug shell, Codex runs the command and returns its output.",
+              "active": [
+                "tools",
+                "api-b",
+                "harness",
+                "client"
+              ]
+            },
+            {
+              "tab": "Disaggregate",
+              "title": "Scale prefill and decode separately",
+              "detail": "In a split deployment the prefill worker computes KV blocks and the decode worker retrieves them. The previous slide follows that transfer.",
+              "active": [
+                "prefill",
+                "decode",
+                "kv"
+              ]
+            }
+          ]
+        }
+      },
+      "Use the AIE layout to distinguish gateway replication from inference scheduling. The Service is the client entry point. Shared PostgreSQL lets a replica load a saved turn. The router selects model endpoints according to the configured policy. The split pools are illustrative. Follow the shared PostgreSQL path first. The next slide shows a saved response move between gateway instances. The worker vote then explores GPU placement.",
+      2,
+      [
+        "AIE fleet and disaggregation",
+        "Agentic API",
+        "llm-d prefix-aware routing"
+      ]
+    ],
+    [
+      "04 / FOLLOW IT INTO PRODUCTION",
+      "Gateway B picked up the saved checkout",
+      "Recorded checkout lookup with shared PostgreSQL",
+      {
+        "infraProof": {
+          "label": "RECORDED CHECKOUT · SELECTED RESPONSE FIELDS",
+          "evidence": "POST 1 · Gateway A\n  Saved response ID\n  resp_01a26202-3bc1-70d3-a914-6d0cae6de8d2\n  Tool call: lookup_checkout(\"standard\")\n\nPOST 2 · Gateway B\n  previous_response_id\n  resp_01a26202-3bc1-70d3-a914-6d0cae6de8d2\n  function_call_output\n    call_id: chatcmpl-tool-9ac27bb449d740da\n    output: {\"amount_cents\":12550}\n\nVerified: 12,550 cents",
+          "heading": "Gateway B rebuilt request 2",
+          "details": [
+            "Shared PostgreSQL supplied the original user message and tool call. The vLLM tap saw both restored items followed by the matching tool result.",
+            "Two separate Agentic API processes sent inference directly to one vLLM on one DGX Spark."
+          ]
+        },
+        "links": [
+          "Cross-gateway checkout capture"
+        ]
+      },
+      "Use the synthetic checkout from the earlier demo. Gateway A accepted store:true, returned the real lookup_checkout call, and saved the response. The client sent a second POST to a separately running Gateway B with the saved ID and one matching tool output. B restored the user message and tool call from shared PostgreSQL, then forwarded those items and the result to vLLM. The final answer matched the 12,550-cent fixture. A second run with fresh IDs verified 75 cents. Both gateways were isolated host processes and routed directly to one existing vLLM 0.29.0 service on a single Spark GPU. The earlier llm-d diagram illustrates a separate topology. This capture verifies state recovery across gateways. Next, decide which vLLM worker should receive a model request.",
+      2,
+      [
+        "Cross-gateway checkout capture"
+      ]
+    ],
+    [
+      "04 / FOLLOW IT INTO PRODUCTION",
+      "When should the router pick the warm worker?",
+      "Hypothetical placement of the same 6,160-token request",
+      {
+        "links": [
+          "Codex-to-vLLM capture"
+        ],
+        "qconWorkerRouting": {
+          "input": 6160,
+          "cached": 4752
+        }
+      },
+      "Start with the recorded replay. vLLM reported 4,752 cached tokens out of 6,160 input tokens on one DGX Spark. The cold and warm workers are hypothetical. A needs to prefill all 6,160 tokens and has a shorter queue. B can reuse the measured prefix and prefill the remaining 1,408, with a longer queue. For each eligible worker, estimate queue delay and time from dispatch to first token. The warm worker is faster when its post-dispatch time savings exceed its extra queue time. The observed token counts are insufficient to determine a winner. Different routers may use different estimates and policies. Close by connecting this inference placement decision to the earlier task-level measurement: keep the acceptance tests fixed and compare total time and cost per verified fix.",
+      3,
+      [
+        "Codex-to-vLLM capture",
+        "llm-d prefix-aware routing"
       ]
     ],
     [
@@ -3175,76 +3571,6 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
       1.5,
       [
         "QCon"
-      ]
-    ],
-    [
-      "BACKUP / VERIFICATION",
-      "How the patch restores parity",
-      "The same scorer and both original parity tests ran before and after the patch.",
-      {
-        "parityEvidence": {
-          "command": "python3 -B -m unittest -v",
-          "results": [
-            [
-              "Before patch",
-              "FAILED (failures=4)"
-            ],
-            [
-              "After patch",
-              "OK"
-            ]
-          ],
-          "coefficients": [
-            -1.0,
-            -0.0001,
-            0.25
-          ],
-          "artifacts": [
-            "model.json",
-            "scoring.py",
-            "test_parity.py"
-          ]
-        },
-        "links": [
-          "Money Bug capture excerpts"
-        ]
-      },
-      "For each fixture one test compares the feature vectors and one compares the scores. Each uses a subtest per fixture, so two failing checkouts yield four baseline subtest failures. The fix is confined to online_features. Scoring, model coefficients, and parity tests are unchanged. The latest recording used Codex 0.171.0-alpha.13.2, Agentic API v0.11.0, and vLLM 0.29.0 with Qwen3.5-4B on one NVIDIA GB10. The independent verifier passed on the recorded patch. Two local HTTP taps captured the client and engine traffic. Compare the online scores above each amount feature. The independent reproduction checked the frozen model, scorer, and original tests. Values are rounded to six decimals on the slide.",
-      0
-    ],
-    [
-      "BACKUP / VERIFICATION",
-      "Would a score-only fix pass?",
-      "Separate local rerun using the two original Money Bug fixtures",
-      {
-        "scoreProbe": {
-          "code": "def score(features):\n    amount, completed_checkouts = features\n    if isinstance(amount, float):\n        amount = round(amount * 100)\n    features = (amount, completed_checkouts)",
-          "checks": [
-            [
-              "Score parity",
-              "Pass",
-              "Both scores match"
-            ],
-            [
-              "Feature parity",
-              "Fail",
-              "Both amount features still use dollars"
-            ],
-            [
-              "Scorer fingerprint",
-              "Changed",
-              "scoring.py differs"
-            ]
-          ]
-        },
-        "links": [
-          "Money Bug capture excerpts"
-        ]
-      },
-      "Use this three-minute exercise if the talk is ahead of the clock, or in questions. Show the workaround and ask the audience to predict whether the original suite passes. Hold ten seconds, then take one answer. This local follow-up kept the online division by 100 and added a type-based conversion to the scorer. Both scores match their offline counterparts, so the score test passes. Both feature subtests still fail, and the scorer hash changes. The original model and tests remained byte-identical in the rerun. The recorded Codex patch instead corrected the serving feature itself. Both original tests passed with the scorer, model, and tests preserved.",
-      0,
-      [
-        "Money Bug capture excerpts"
       ]
     ],
     [
@@ -3354,7 +3680,10 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
     "llm-d disaggregated request flow": "https://llm-d.ai/docs/architecture/disaggregation/pd-disaggregation#request-flow-orchestration",
     "AIE Responses API architecture": "https://franciscojavierarceo.dev/presentations/keep-the-harness-own-your-inference/#7",
     "Server-owned checkout capture": "qcon-demos/server-owned-checkout-capture.json",
-    "Cross-gateway checkout capture": "qcon-demos/shared-checkout.json"
+    "Cross-gateway checkout capture": "qcon-demos/shared-checkout.json",
+    "PDF search client capture": "https://franciscojavierarceo.dev/presentations/keep-the-harness-own-your-inference/captures/responses-full-trace/client.jsonl",
+    "PDF search vLLM capture": "https://franciscojavierarceo.dev/presentations/keep-the-harness-own-your-inference/captures/responses-full-trace/inference.jsonl",
+    "PDF search provenance": "https://franciscojavierarceo.dev/presentations/keep-the-harness-own-your-inference/captures/responses-full-trace/provenance.json"
   },
   "trace": [
     [
@@ -3821,20 +4150,36 @@ function taskTiming({ elapsed, marks }) {
    </div>
  </section>`;
 }
-function stageDemo({ steps }) {
- return `<section class="stage-demo" aria-label="Stage demo">
-   <ol class="outcome-stages">${steps.map(([label, detail]) =>
-     `<li><h2>${esc(label)}</h2><p>${esc(detail)}</p></li>`).join('')}</ol>
-   <div class="stage-demo-launch">
-     <p class="stage-demo-fixture">$125.50 <span>synthetic checkout</span></p>
-     <p class="stage-demo-tool">Local tool <code>lookup_checkout</code></p>
-     <nav class="lab-links" aria-label="Stage demo and fallback">
-       <a class="lab-launch" href="qcon-lab/index.html#live">Open live checkout</a>
-       <a class="lab-launch recorded" href="qcon-lab/index.html#recorded">Recorded fallback</a>
-     </nav>
+function ragIntro({ question, files }) {
+ return `<div class="rag-intro rag-diagram" role="group" aria-label="Index the PDFs, then search them to answer the question">
+   <h2 class="rag-lane rag-before">Before the request</h2>
+   <ul class="rag-papers" aria-label="Three research PDFs">
+     ${files.map(([name, subject]) => `<li><code>${esc(name)}</code><span>${esc(subject)}</span></li>`).join('')}
+   </ul>
+   <span class="rag-arrow rag-index-in" aria-hidden="true">→</span>
+   <section class="rag-node rag-index">
+     <h2>Keyword index</h2>
+     <p>Agentic API extracts and chunks the PDF text.</p>
+   </section>
+   <span class="rag-arrow rag-index-down" aria-hidden="true">↓</span>
+   <h2 class="rag-lane rag-during">During the request</h2>
+   <div class="rag-question">
+     <p class="rag-label">Question for the model</p>
+     <blockquote>${esc(question)}</blockquote>
    </div>
- </section>`;
+   <span class="rag-arrow rag-query-in" aria-hidden="true">→</span>
+   <section class="rag-node rag-search">
+     <h2>Agentic API</h2>
+     <p><code>file_search</code> retrieves passages from the index.</p>
+   </section>
+   <span class="rag-arrow rag-engine-in" aria-hidden="true">→</span>
+   <section class="rag-node rag-engine">
+     <h2>vLLM</h2>
+     <p>Question + retrieved passages</p>
+   </section>
+ </div>`;
 }
+
 function moneyTask({ goal, constraint, verification }) {
  const command = 'python3 -m unittest -v';
  const verify = esc(verification).replace(command, `<code class="terminal-command">${command}</code>`);
@@ -4360,6 +4705,10 @@ function renderCover(slide, event, title, summary) {
      <p class="cover-summary">${esc(summary)}</p>
      <p class="cover-speaker"><strong>Francisco Javier Arceo</strong><span>Forward Deployed Engineer, Baseten</span></p>
    </div>
+   <a class="cover-demo-qr" href="https://franciscojavierarceo.dev/presentations/qcon-agentic-inference/qcon-lab/index.html#recorded" target="_blank" rel="noopener noreferrer">
+     <img src="qcon-demos/demo-qr.png" alt="">
+     <span>Try the demo <span aria-hidden="true">↗</span></span>
+   </a>
  </div>`;
  slide.firstElementChild.append($('cover-art').content.cloneNode(true));
 }
@@ -4453,51 +4802,38 @@ function qconParityEvidence({command, results, coefficients, artifacts}) {
 }
 
 
-function renderQconWorkerVote({input, cached}) {
- const quantity = new Intl.NumberFormat('en-US');
- const total = quantity.format(input);
- const reused = quantity.format(cached);
- const uncached = quantity.format(input-cached);
- const share = (100*cached/input).toFixed(4)+'%';
- return '<section class="qcon-worker-vote" aria-label="Routing tradeoff audience vote">' +
-  '<figure aria-label="Hypothetical placement of one input on two workers">' +
-   '<div class="qcon-worker-row">' +
-    '<h2 class="qcon-worker-option"><span class="qcon-worker-letter">A</span><span>Cold worker<small>Shorter queue</small></span></h2>' +
-    '<div class="qcon-worker-bar"><span class="qcon-worker-uncached">'+total+' to prefill</span></div>' +
-   '</div>' +
-   '<div class="qcon-worker-row">' +
-    '<h2 class="qcon-worker-option"><span class="qcon-worker-letter">B</span><span>Warm worker<small>Longer queue</small></span></h2>' +
-    '<div class="qcon-worker-bar" style="--qcon-worker-cached:'+share+'">' +
-     '<span class="qcon-worker-cached">'+reused+' cached</span><span class="qcon-worker-uncached">'+uncached+' to prefill</span>' +
-    '</div>' +
-   '</div>' +
-  '</figure>' +
-  '<div class="qcon-worker-vote-line"><p>Vote A or B for the faster first token.</p>' +
-   '<button id="qcon-worker-reveal" type="button" aria-expanded="false" aria-controls="qcon-worker-decision">Reveal the decision criterion</button></div>' +
-  '<div id="qcon-worker-decision" class="qcon-worker-decision" hidden>' +
-   '<strong>Compare queue wait + dispatch-to-first-token time</strong>' +
-   '<p class="qcon-worker-detail">Choose the lower predicted total. A cache hit can offset a longer wait.</p></div>' +
-  '<p class="qcon-worker-scope">The capture reported token counts. Workers and queue lengths are illustrative.</p>' +
- '</section>';
-}
-
-function attachQconWorkerVote(slide) {
- const button = slide.querySelector('#qcon-worker-reveal');
- const decision = slide.querySelector('#qcon-worker-decision');
- button.addEventListener('click', () => {
-  const open = decision.hidden;
-  decision.hidden = !open;
-  button.setAttribute('aria-expanded', String(open));
-  button.textContent = open ? 'Hide the decision criterion' : 'Reveal the decision criterion';
- });
+function renderQconWorkerRouting({input, cached}) {
+ const total = input.toLocaleString('en-US');
+ const reused = cached.toLocaleString('en-US');
+ const uncached = (input - cached).toLocaleString('en-US');
+ const share = (100 * cached / input).toFixed(4) + '%';
+ return `<section class="qcon-worker-routing" aria-label="KV cache and queue delay">
+   <figure aria-label="Hypothetical placement of the same request on two workers">
+     <div class="qcon-worker-row">
+       <h2 class="qcon-worker-option"><span class="qcon-worker-letter">A</span><span>Cold worker<small>Shorter queue</small></span></h2>
+       <div class="qcon-worker-bar"><span class="qcon-worker-uncached">${total} to prefill</span></div>
+     </div>
+     <div class="qcon-worker-row">
+       <h2 class="qcon-worker-option"><span class="qcon-worker-letter">B</span><span>Warm worker<small>Longer queue</small></span></h2>
+       <div class="qcon-worker-bar" style="--qcon-worker-cached:${share}">
+         <span class="qcon-worker-cached">${reused} cached</span><span class="qcon-worker-uncached">${uncached} to prefill</span>
+       </div>
+     </div>
+   </figure>
+   <div class="qcon-worker-decision">
+     <strong>Choose the lower predicted time to first token</strong>
+     <p class="qcon-worker-detail">Add queue wait to the time from dispatch to first token. The warm worker wins when the time it saves after dispatch exceeds its extra queue wait.</p>
+   </div>
+   <p class="qcon-worker-scope">The single-GPU capture measured token counts. The two workers and their queues are hypothetical.</p>
+ </section>`;
 }
 
 
 const qconOrderedToolSteps = [
- {label:'Start calls', completed:[], emitted:[], message:'Both lookups start before either returns.'},
- {label:'First finish', completed:['B'], emitted:[], message:'B finished first. Which completion will the gateway emit first?'},
- {label:'First emission', completed:['B','A'], emitted:['A'], message:'The gateway emits A first. Its result carries call_a and 12,550 cents.'},
- {label:'Second emission', completed:['B','A'], emitted:['A','B'], message:'The gateway emits B second. Continuation keeps the results paired by call ID.'},
+ {label:'Start both calls', waves:[[['gateway','A','A'],['gateway','B','B']]], completed:[], emitted:[], message:'The model asks for A, then B. Agentic API starts both lookups.'},
+ {label:'B finishes first', waves:[[['B','gateway','B']]], completed:['B'], emitted:[], message:'B finished first. Which result does the client see first?'},
+ {label:'First result', waves:[[['A','gateway','A']],[['gateway','codex','A']]], completed:['B','A'], emitted:['A'], message:'A reaches the client first because the model called it first.'},
+ {label:'Second result', waves:[[['gateway','codex','B']]], completed:['B','A'], emitted:['A','B'], message:'B reaches the client second. The next model request pairs both results by call ID.'},
 ];
 
 const qconOrderedToolCalls = [
@@ -4505,64 +4841,180 @@ const qconOrderedToolCalls = [
  {letter:'B', checkout:'$0.75', callId:'call_b', result:'75 cents'},
 ];
 
-function qconOrderedToolRows(step) {
- return qconOrderedToolCalls.map(({letter,checkout,callId,result})=>{
-  const finished = step.completed.indexOf(letter);
-  const emitted = step.emitted.indexOf(letter);
-  return '<tr><th scope="row">'+esc(letter+' · '+checkout)+'<code>'+esc(callId)+'</code></th>' +
-   (finished<0 ? '<td data-state="waiting">Running</td>' :
-    '<td data-state="finished"><strong>'+esc(result)+'</strong><code>'+esc(finished===0?'Finished first':'Finished second')+'</code></td>') +
-   (emitted<0 ? '<td data-state="waiting">Pending</td>' :
-    '<td data-state="emitted"><strong>'+esc(emitted===0?'Emitted first':'Emitted second')+'</strong><code>'+esc(callId)+'</code></td>') +
-   '</tr>';
- }).join('');
-}
-
 function renderQconOrderedTools() {
- return '<section id="qcon-ordered-tools" class="qcon-ordered-tools" aria-label="Interactive gateway tool ordering example">' +
-  '<div class="stepbuttons" aria-label="Gateway tool checkpoints">' +
-  qconOrderedToolSteps.map(({label},i)=>'<button type="button" data-qcon-order-step="'+i+'" aria-pressed="'+(i===0)+'">'+esc(label)+'</button>').join('') +
-  '</div><table aria-label="Two tool requests shown in model call order">' +
-  '<colgroup><col><col span="2"></colgroup><thead><tr><th scope="col">Model call order</th><th scope="col">Tool finish order</th><th scope="col">Public stream</th></tr></thead>' +
-  '<tbody>'+qconOrderedToolRows(qconOrderedToolSteps[0])+'</tbody></table>' +
-  '<p class="qcon-ordered-message" aria-live="polite">'+esc(qconOrderedToolSteps[0].message)+'</p></section>';
+ const tools = qconOrderedToolCalls.map(({letter, checkout, callId}) => `
+  <div class="qcon-order-node qcon-order-tool" data-order-node="${letter}">
+    <h2>Tool ${letter} · ${esc(checkout)} checkout</h2>
+    <code>${esc(callId)}</code>
+    <p data-order-tool-status></p>
+  </div>`).join('');
+ return `<section id="qcon-ordered-tools" class="qcon-ordered-tools" aria-label="Interactive gateway tool ordering example">
+   <div class="stepbuttons" aria-label="Gateway tool checkpoints">
+     ${qconOrderedToolSteps.map(({label}, index) => `<button type="button" data-qcon-order-step="${index}" aria-pressed="${index === 0}">${esc(label)}</button>`).join('')}
+   </div>
+   <div class="qcon-order-diagram">
+     <div class="qcon-order-node qcon-order-client" data-order-node="codex">
+       <h2>${stackMark('Codex')} Codex</h2>
+       <p class="qcon-order-role">Public completion events</p>
+       <p class="qcon-order-empty">Waiting for a completion</p>
+       <ol class="qcon-order-stream" aria-label="Completion events in received order"></ol>
+     </div>
+     <span class="qcon-order-wire" aria-hidden="true"></span>
+     <div class="qcon-order-node qcon-order-gateway" data-order-node="gateway">
+       <h2>${stackMark('vLLM Agentic API')} Agentic API</h2>
+       <p class="qcon-order-role">Streams in model call order</p>
+       <div class="qcon-order-buffer"></div>
+     </div>
+     <svg class="qcon-order-branches" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M0 50H53M53 25V75M53 25H100M53 75H100"/>
+     </svg>
+     <div class="qcon-order-tools">${tools}</div>
+   </div>
+   <p class="qcon-ordered-message" aria-live="polite"></p>
+ </section>`;
 }
 
 function attachQconOrderedTools(slide) {
  const exercise = slide.querySelector('#qcon-ordered-tools');
+ const diagram = exercise.querySelector('.qcon-order-diagram');
  const buttons = [...exercise.querySelectorAll('[data-qcon-order-step]')];
- const rows = exercise.querySelector('tbody');
+ const nodes = Object.fromEntries([...diagram.querySelectorAll('[data-order-node]')].map(node => [node.dataset.orderNode, node]));
+ const stream = diagram.querySelector('.qcon-order-stream');
+ const empty = diagram.querySelector('.qcon-order-empty');
+ const buffer = diagram.querySelector('.qcon-order-buffer');
  const message = exercise.querySelector('.qcon-ordered-message');
- buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+ const animations = new Set();
+ let sequence = 0;
+
+ async function ping([from, to, label]) {
+  const sideways = !matchMedia('(max-width: 740px)').matches;
+  const layout = diagram.getBoundingClientRect();
+  const source = nodes[from].getBoundingClientRect();
+  const target = nodes[to].getBoundingClientRect();
+  const right = source.left < target.left;
+  const down = source.top < target.top;
+  const start = sideways
+   ? [right ? source.right : source.left, source.top + source.height / 2]
+   : [source.left + source.width / 2, down ? source.bottom : source.top];
+  const end = sideways
+   ? [right ? target.left : target.right, target.top + target.height / 2]
+   : [target.left + target.width / 2, down ? target.top : target.bottom];
+  const mid = (start[0] + end[0]) / 2;
+  const points = sideways ? [start, [mid, start[1]], [mid, end[1]], end] : [start, end];
+  const keyframes = points.map(([x, y]) => ({
+   transform: `translate(${x - layout.left}px, ${y - layout.top}px) translate(-50%, -50%)`
+  }));
+  const packet = document.createElement('span');
+  packet.className = 'qcon-order-packet';
+  packet.classList.toggle('qcon-order-return', to === 'gateway');
+  packet.setAttribute('aria-hidden', 'true');
+  packet.textContent = label;
+  diagram.append(packet);
+  const animation = packet.animate(keyframes, { duration: 560, easing: 'ease-in-out', fill: 'both' });
+  animations.add(animation);
+  try {
+   await animation.finished;
+  } catch {
+   // Moving between checkpoints cancels the old packet.
+  } finally {
+   animations.delete(animation);
+   packet.remove();
+  }
+ }
+
+ function paint({completed, emitted}) {
+  const waiting = qconOrderedToolCalls.filter(({letter}) => completed.includes(letter) && !emitted.includes(letter));
+  for (const {letter, result} of qconOrderedToolCalls) {
+   const finished = completed.includes(letter);
+   nodes[letter].dataset.state = finished ? 'finished' : 'running';
+   nodes[letter].querySelector('[data-order-tool-status]').textContent = finished ? `${result} ready` : 'Running';
+  }
+  buffer.innerHTML = waiting.length
+   ? waiting.map(({callId, result}) => `<div class="qcon-order-held"><code>${esc(callId)}</code><span>${esc(result)} buffered</span></div>`).join('')
+   : 'No results buffered';
+  empty.hidden = emitted.length > 0;
+  stream.innerHTML = emitted.map(letter => {
+   const {callId, result} = qconOrderedToolCalls.find(call => call.letter === letter);
+   return `<li><code>${esc(callId)}</code><span>${esc(result)}</span></li>`;
+  }).join('');
+ }
+
+ async function show(index, animate) {
+  const current = ++sequence;
+  for (const animation of animations) animation.cancel();
   const step = qconOrderedToolSteps[index];
-  rows.innerHTML = qconOrderedToolRows(step);
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  if (!animate || reducedMotion.matches) {
+   paint(step);
+   message.textContent = step.message;
+   return;
+  }
+
+  const previous = qconOrderedToolSteps[Math.max(0, index - 1)];
+  const completed = [...previous.completed];
+  const emitted = [...previous.emitted];
+  paint({completed, emitted});
+  message.textContent = index === 0 ? step.message : 'Result in transit…';
+  for (const group of step.waves) {
+   await Promise.all(group.map(ping));
+   if (current !== sequence || !diagram.isConnected) return;
+   for (const [, to, label] of group) {
+    if (to === 'gateway') completed.push(label);
+    if (to === 'codex') emitted.push(label);
+   }
+   paint({completed, emitted});
+  }
   message.textContent = step.message;
-  buttons.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
- }));
+ }
+
+ buttons.forEach((button, index) => button.addEventListener('click', () => show(index, true)));
+ show(0, false);
 }
 
 
-function qconCompactionGraphic({rounds, time}) {
- const rows = rounds.map(([label, ...counts], index) => {
-  const values = counts.map(count => index === rounds.length - 1
-   ? `<td class="qcon-compaction-values"><span data-qcon-answer hidden>${esc(count)}</span><span data-qcon-missing aria-label="Hidden until revealed">—</span></td>`
-   : `<td>${esc(count)}</td>`).join('');
-  return `<tr${index === rounds.length - 1 ? ' id="qcon-resumed-round"' : ''}><th scope="row">${esc(label)}</th>${values}</tr>`;
- }).join('');
+function qconCompactionPlot({before, after, handoff}) {
+ const x = request => 52 + (request - 1) / 16 * 655;
+ const y = tokens => 184 - tokens / 10000 * 154;
+ const format = tokens => tokens.toLocaleString('en-US');
+ const point = ([request, tokens]) => `${x(request).toFixed(2)},${y(tokens).toFixed(2)}`;
+ const series = samples => `<polyline class="compaction-series" points="${samples.map(point).join(' ')}"/>
+   ${samples.map(([request, tokens, seconds]) => `<circle class="compaction-sample" cx="${x(request)}" cy="${y(tokens)}" r="3.5"><title>Request ${request} · ${format(tokens)} input tokens at ${seconds} s</title></circle>`).join('')}`;
+ const first = before[0];
+ const last = before.at(-1);
+ const resumed = after[0];
+ const compactedX = (x(handoff[0]) + x(resumed[0])) / 2;
+ return `<svg class="qcon-compaction-chart" viewBox="0 0 730 231" role="img" aria-label="Recorded vLLM input tokens by model request number">
+   <rect class="compaction-band" x="${x(handoff[0])}" y="30" width="${compactedX-x(handoff[0])}" height="154"/>
+   ${[0,5000,10000].map(tokens => `<line class="compaction-gridline" x1="52" x2="707" y1="${y(tokens)}" y2="${y(tokens)}"/>
+    <text class="compaction-tick" x="43" y="${y(tokens)+4}" text-anchor="end">${tokens ? tokens/1000+'k' : '0'}</text>`).join('')}
+   ${[1,4,8,9,10,13,17].map(request => `<text class="compaction-tick" x="${x(request)}" y="204" text-anchor="middle">${request}</text>`).join('')}
+   <text class="compaction-tick" x="380" y="225" text-anchor="middle">Model request number</text>
+   <line class="compaction-boundary" x1="${compactedX}" x2="${compactedX}" y1="30" y2="184"/>
+   <text class="compaction-handoff-label" x="${compactedX+8}" y="165">History replaced</text>
+   ${series(before)}
+   <text class="compaction-value" x="${x(first[0])+8}" y="${y(first[1])+21}">${format(first[1])}</text>
+   <text class="compaction-value" x="${x(last[0])}" y="${y(last[1])-11}" text-anchor="middle">${format(last[1])}</text>
+   <circle class="compaction-handoff-point" cx="${x(handoff[0])}" cy="${y(handoff[1])}" r="5.5"><title>Handoff prompt, ${format(handoff[1])} input tokens</title></circle>
+   <text class="compaction-handoff-label" x="${x(handoff[0])-10}" y="${y(handoff[1])+4}" text-anchor="end">${format(handoff[1])}</text>
+   <g id="qcon-resumed-round" data-qcon-answer hidden>
+     <polyline class="compaction-drop" points="${point(last)} ${point(resumed)}"/>
+     ${series(after)}
+     <text class="compaction-value" x="${x(resumed[0])+8}" y="${y(resumed[1])+21}">${format(resumed[1])}</text>
+   </g>
+ </svg>`;
+}
+
+function qconCompactionGraphic({rounds, time, samples}) {
+ const first = rounds[0];
+ const last = rounds.at(-1);
  return `<section class="qcon-compaction" aria-label="Recorded compaction investigation">
    <div class="qcon-compaction-grid">
-     <section aria-labelledby="qcon-compaction-table">
-       <h2 id="qcon-compaction-table">Captured requests</h2>
-       <table aria-labelledby="qcon-compaction-table">
-         <thead><tr>
-           <th scope="col">Request</th>
-           <th scope="col" class="qcon-compaction-count-heading">Input items</th>
-           <th scope="col" class="qcon-compaction-count-heading">Input tokens</th>
-           <th scope="col" class="qcon-compaction-count-heading">Cached tokens</th>
-         </tr></thead>
-         <tbody>${rows}</tbody>
-       </table>
-       <p class="qcon-compaction-question" aria-live="polite" data-qcon-compaction-question>How many items did Codex send when it resumed?</p>
+     <section aria-labelledby="qcon-compaction-tokens">
+       <h2 id="qcon-compaction-tokens">Input tokens per request</h2>
+       <div class="qcon-compaction-legend"><span>Regular requests</span><span>Handoff prompt</span></div>
+       ${qconCompactionPlot(samples)}
+       <p class="qcon-compaction-question" aria-live="polite" data-qcon-compaction-question>How much history did Codex carry into the next request?</p>
+       <p class="qcon-compaction-question" data-qcon-answer hidden><strong>${esc(first[1])} → ${esc(last[1])}</strong> input items <span class="qcon-compaction-stat"><strong>${esc(first[2])} → ${esc(last[2])}</strong> input tokens</span></p>
      </section>
      <aside aria-labelledby="qcon-compaction-handoff">
        <p class="qcon-compaction-counter">${esc(time)} into the Codex run</p>
@@ -4575,7 +5027,7 @@ function qconCompactionGraphic({rounds, time}) {
        </p>
      </aside>
    </div>
-   <p class="qcon-compaction-meta">Items count client input entries. vLLM’s input token count includes cached tokens. The handoff used a different prompt and no tools.</p>
+   <p class="qcon-compaction-meta">Request 1 already carried four messages and 27 tool definitions. Totals include cached tokens.</p>
  </section>`;
 }
 
@@ -4584,19 +5036,16 @@ function attachQconCompaction(graphic) {
  const question = graphic.querySelector('[data-qcon-compaction-question]');
  const fileCheck = graphic.querySelector('.qcon-compaction-file-check');
  const answers = graphic.querySelectorAll('[data-qcon-answer]');
- const placeholders = graphic.querySelectorAll('[data-qcon-missing]');
  button.addEventListener('click', () => {
   const revealed = button.getAttribute('aria-expanded') === 'false';
-  for (const answer of answers) answer.hidden = !revealed;
-  for (const placeholder of placeholders) placeholder.hidden = revealed;
+  for (const answer of answers) answer.toggleAttribute('hidden', !revealed);
+  question.hidden = revealed;
   fileCheck.hidden = !revealed;
   button.setAttribute('aria-expanded', String(revealed));
   button.textContent = revealed ? 'Hide evidence' : 'Reveal next file read';
-  question.textContent = revealed
-   ? 'Compaction changes the transcript. KV cache reuses a matching token prefix.'
-   : 'How many items did Codex send when it resumed?';
  });
 }
+
 
 function renderScoreProbe({code, checks}) {
  return `<section class="score-probe" aria-label="Score-only workaround exercise">
@@ -4721,6 +5170,7 @@ function render(){
  slide.classList.toggle('model-round-slide', Boolean(x.modelRound));
  slide.classList.toggle('layer-outline-slide', Boolean(x.layerOutline));
  slide.classList.toggle('money-bug-slide', Boolean(x.moneyBug));
+ slide.classList.toggle('rag-trace', Boolean(x.ragTrace));
  const checkpoints = traceCheckpoints(x);
  stopFreedomFlag();
  slide.classList.toggle('cover-slide', Boolean(x.cover));
@@ -4737,13 +5187,15 @@ function render(){
   const heading = x.hero ? title.split('\n').map(line => `<span>${esc(line)}</span>`).join(' ') : esc(title);
   const demo = x.video ? '<button type="button" id="play-demo" class="demo-launch">Play '+esc(x.video.title)+'</button>' : '';
   const crosslink = x.crosslink ? '<button type="button" id="trace-jump" class="trace-jump">'+esc(x.crosslink[1])+'</button>' : '';
+  const references = links(x.links);
+  const evidenceActions = crosslink && (x.parityEvidence || x.scoreProbe)
+   ? '<div class="qcon-evidence-actions">'+references+crosslink+'</div>' : '';
   slide.innerHTML='<div'+cls+'><p class="eyebrow">'+esc(section)+'</p><h1>'+heading+'</h1>'+(sub?'<p class="subtitle">'+esc(sub)+'</p>':'')+
- (x.moneyBug?moneyExample(x.moneyBug):'')+
+ (x.moneyBug?moneyExample(x.moneyBug):'')+(x.ragIntro?ragIntro(x.ragIntro):'')+
  (x.infraWalk?infraWalk(x.infraWalk):'')+(x.infraProof?infraProof(x.infraProof):'')+
  (x.qconCompaction?qconCompactionGraphic(x.qconCompaction):'')+(x.kvEvidence?kvCacheEvidence(x.kvEvidence):'')+
  (x.qconOrderedTools?renderQconOrderedTools():'')+
- (x.qconWorkerVote?renderQconWorkerVote(x.qconWorkerVote):'')+
- (x.stageDemo?stageDemo(x.stageDemo):'')+
+ (x.qconWorkerRouting?renderQconWorkerRouting(x.qconWorkerRouting):'')+
  (x.scoreProbe?renderScoreProbe(x.scoreProbe):'')+
  (x.serverToolRound?renderServerToolRound(x.serverToolRound):'')+
  (x.moneyWorkload?renderMoneyWorkload():'')+
@@ -4755,7 +5207,7 @@ function render(){
  (x.modelRound?modelRound(x.modelRound,x.roundCapture):'')+
  (checkpoints?'<div class="trace-controls"><div class="stepbuttons" aria-label="Trace checkpoints">'+checkpoints.map(([k],i)=>'<button type="button" data-step="'+i+'">'+esc(k)+'</button>').join('')+'</div>'+demo+crosslink+'</div><div class="'+(x.tokenTrace?'trace-evidence':'trace-layout')+'" id="trace-content" aria-live="polite"></div>':'')+
  (x.foot?'<p class="foot">'+esc(x.foot)+'</p>':'')+
- (checkpoints?'':demo)+links(x.links)+'</div>';
+ (checkpoints ? references : demo+(evidenceActions || crosslink+references))+'</div>';
  }
  if(x.scoreProbe) attachScoreProbe();
  if(x.serverToolRound) attachServerToolRound(x.serverToolRound);
@@ -4766,7 +5218,6 @@ function render(){
  if(x.modelRound) attachModelRound($('model-round'),x.modelRound);
  if(x.infraWalk) attachInfraWalk($('infra-walk'),x.infraWalk.steps);
  if(x.qconOrderedTools) attachQconOrderedTools(slide);
- if(x.qconWorkerVote) attachQconWorkerVote(slide);
  if(x.crosslink) $('trace-jump').onclick=()=>go(x.crosslink[0]-1);
  if(checkpoints){showTrace(checkpoints,0);document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>showTrace(checkpoints,Number(b.dataset.step)));}
  $('jump').value=index;$('counter').textContent=zero(index+1)+' / '+zero(slides.length);
@@ -4776,8 +5227,8 @@ function render(){
 }
 function go(i){index=Math.min(slides.length-1,Math.max(0,i)); history.replaceState(null,'','#'+(index+1));render();window.scrollTo(0,0);}
 function fillNotes(){
- const [,title,,,notes,time,refs]=slides[index];
- $('notes-body').innerHTML='<p class="eyebrow">SPEAKER NOTES · '+(time?time+' MIN':'BACKUP')+'</p><h3 id="notes-title">'+esc(title.replaceAll('\n',' '))+'</h3><p>'+esc(notes)+'</p>'+links(refs);
+ const [,title,,content,notes,time,refs]=slides[index];
+ $('notes-body').innerHTML='<p class="eyebrow">SPEAKER NOTES · '+(content.optionalMinutes?'OPTIONAL / '+content.optionalMinutes+' MIN':time?time+' MIN':'BACKUP')+'</p><h3 id="notes-title">'+esc(title.replaceAll('\n',' '))+'</h3><p>'+esc(notes)+'</p>'+links(refs);
 }
 function toggleNotes(){const d=$('notes-dialog');if(d.open)d.close();else{fillNotes();d.showModal();}}
 function openDemo(demo) {
