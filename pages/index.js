@@ -95,7 +95,7 @@ export default function Home({ posts }) {
             <a className="mt-3 font-semibold sm:mt-0">View all →</a>
           </Link>
         </div>
-        {presentations.slice(0, 3).map((presentation) => (
+        {presentations.slice(0, 4).map((presentation) => (
           <article
             className="pt-6 mt-6"
             key={presentation.url}

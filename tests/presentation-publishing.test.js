@@ -124,6 +124,15 @@ function run() {
     "primary navigation must link to About and Presentations"
   );
   const featuredPresentations = sectionById(home, "featured-presentations");
+  const qconUrl = "/presentations/qcon-agentic-inference/";
+  for (const page of [featuredPresentations, listing]) {
+    const qconArticle = listingArticle(page, qconUrl);
+    assert(
+      qconArticle.includes("Open Source Agentic Inference: Unlocking the Harness with vLLM") &&
+        qconArticle.includes("QCon AI New York · Baseten · Draft"),
+      "the QCon draft must be discoverable from Featured Presentations and the presentations catalog"
+    );
+  }
   assert(
     featuredPresentations.includes(
       "Open Agents. Distributed Inference. One Stack."
@@ -140,6 +149,7 @@ function run() {
     "the homepage must feature both standalone presentation links"
   );
   [
+    qconUrl,
     "/presentations/llm-d-agentic-api-demo/",
     "/presentations/vllm-agentic-api-community-demo/",
   ].forEach((url) => {

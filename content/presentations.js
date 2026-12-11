@@ -1,5 +1,14 @@
 export const presentations = [
   {
+    url: "/presentations/qcon-agentic-inference/",
+    affiliation: "QCon AI New York · Baseten · Draft",
+    title: "Open Source Agentic Inference: Unlocking the Harness with vLLM",
+    presenters: [{ name: "Francisco Javier Arceo", affiliation: "Baseten" }],
+    description:
+      "Follow a recorded Codex fix for an underwriting feature bug through Agentic API and vLLM, from the first tool call to independent verification. Try the tool-call replay in your browser.",
+    tags: ["vLLM", "Agentic API", "Codex", "llm-d"],
+  },
+  {
     url: "/presentations/keep-the-harness-own-your-inference/",
     affiliation: "AI Engineer Code Summit 2026 · Baseten",
     title: "Keep the Harness, Own Your Inference",
