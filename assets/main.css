@@ -19,6 +19,22 @@
   .site-shell { background: radial-gradient(circle at 85% 12%, rgba(42, 137, 255, .16), transparent 28rem), var(--paper); color: var(--ink); background-image: linear-gradient(rgba(85, 217, 255, .025) 1px, transparent 1px); background-size: 100% 4px; }
   .site-container { position: relative; z-index: 1; max-width: 68rem; }
   .eyebrow { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+  .presentation-affiliation:has(.presentation-event-logo) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+  }
+  .presentation-event-logo {
+    display: block;
+    box-sizing: border-box;
+    width: auto;
+    height: 2.5rem;
+    padding: .25rem .5rem;
+    border-radius: .375rem;
+    background: #000;
+    object-fit: contain;
+  }
   .retro-rule { border-color: var(--line); }
   .terminal-label::before { content: "~/"; color: var(--accent); }
   .terminal-label { text-shadow: 0 0 8px rgba(85, 217, 255, .3); }

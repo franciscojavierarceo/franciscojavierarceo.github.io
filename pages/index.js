@@ -100,7 +100,16 @@ export default function Home({ posts }) {
             className="pt-6 mt-6"
             key={presentation.url}
           >
-            <p className="mb-2 eyebrow">
+            <p className="mb-2 eyebrow presentation-affiliation">
+              {presentation.eventLogo && (
+                <img
+                  className="presentation-event-logo"
+                  src={presentation.eventLogo}
+                  alt=""
+                  width={165}
+                  height={55}
+                />
+              )}
               {presentation.affiliation}
             </p>
             <h3 className="mb-2 text-2xl font-bold font-display">

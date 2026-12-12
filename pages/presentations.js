@@ -26,7 +26,16 @@ export default function Presentations() {
           className="py-8 border-t border-gray-300 dark:border-gray-700"
           key={presentation.url}
         >
-          <p className="mb-3 text-sm font-semibold tracking-wide uppercase">
+          <p className="mb-3 text-sm font-semibold tracking-wide uppercase presentation-affiliation">
+            {presentation.eventLogo && (
+              <img
+                className="presentation-event-logo"
+                src={presentation.eventLogo}
+                alt=""
+                width={165}
+                height={55}
+              />
+            )}
             {presentation.affiliation}
           </p>
           <h2 className="mb-3 text-3xl font-bold">

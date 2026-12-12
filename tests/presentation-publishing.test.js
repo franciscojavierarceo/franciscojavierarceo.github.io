@@ -125,14 +125,25 @@ function run() {
   );
   const featuredPresentations = sectionById(home, "featured-presentations");
   const qconUrl = "/presentations/qcon-agentic-inference/";
+  const qconLogo = `${qconUrl}qcon-demos/qcon-ai-new-york.svg`;
   for (const page of [featuredPresentations, listing]) {
     const qconArticle = listingArticle(page, qconUrl);
     assert(
       qconArticle.includes("Open Source Agentic Inference: Unlocking the Harness with vLLM") &&
-        qconArticle.includes("QCon AI New York · Baseten · Draft"),
-      "the QCon draft must be discoverable from Featured Presentations and the presentations catalog"
+        qconArticle.includes("QCon AI New York · Baseten") &&
+        !qconArticle.includes("· Draft"),
+      "the QCon talk must be discoverable from Featured Presentations and the presentations catalog"
+    );
+    assert(
+      qconArticle.includes(`src="${qconLogo}"`),
+      "the QCon talk must show the conference logo in both listings"
+    );
+    assert(
+      !listingArticle(page, "/presentations/keep-the-harness-own-your-inference/").includes(qconLogo),
+      "the QCon logo belongs to the QCon presentation"
     );
   }
+  assertBinary(Buffer.from("<svg"), path.join(outputRoot, qconLogo.slice(1)), "QCon AI New York logo");
   assert(
     featuredPresentations.includes(
       "Open Agents. Distributed Inference. One Stack."

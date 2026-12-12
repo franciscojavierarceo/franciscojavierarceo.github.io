@@ -1,7 +1,8 @@
 export const presentations = [
   {
     url: "/presentations/qcon-agentic-inference/",
-    affiliation: "QCon AI New York · Baseten · Draft",
+    affiliation: "QCon AI New York · Baseten",
+    eventLogo: "/presentations/qcon-agentic-inference/qcon-demos/qcon-ai-new-york.svg",
     title: "Open Source Agentic Inference: Unlocking the Harness with vLLM",
     presenters: [{ name: "Francisco Javier Arceo", affiliation: "Baseten" }],
     description:
