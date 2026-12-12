@@ -164,7 +164,7 @@ body:has(#slide.cover-slide) > header { display: none; }
   display: block;
   font-size: 1.16em;
 }
-.cover-speaker span { color: var(--muted); }
+.cover-speaker span { display: block; color: var(--muted); }
 .cover-art {
   display: grid;
   place-items: center;
@@ -2469,6 +2469,33 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
     ],
     [
       "01 / HOW THE STACK WORKS",
+      "Today’s agenda",
+      "One Codex task, from the first prompt to the GPU work underneath.",
+      {
+        "talkList": [
+          [
+            "The task",
+            "Follow a fix through Codex",
+            "See how a cents-to-dollars mismatch changes an underwriting score, then verify the patch."
+          ],
+          [
+            "The server",
+            "See what Agentic API owns",
+            "Follow conversation history and tool results through the Responses API."
+          ],
+          [
+            "The GPUs",
+            "Trace the workload into production",
+            "See how repeated context, prefill and decode, and routing affect model serving."
+          ]
+        ]
+      },
+      "Spend 30 seconds on the route. We start with the layers, follow one real Codex run through the Money Bug and its original tests, then use the same task to motivate state, tool ownership, and GPU serving. Attendees will leave with three checks they can apply to their own harness and inference stack.",
+      0.5,
+      []
+    ],
+    [
+      "01 / HOW THE STACK WORKS",
       "But first, some definitions",
       "",
       {
@@ -2525,33 +2552,6 @@ main:has(.money-score-summary) .foot { margin-top: 9px; font-size: clamp(14px, 1
       },
       "Read left to right on a wide screen. Trace a request follows the open source path. Codex calls the public Responses API. Behind that boundary, Agentic API handles CPU work such as hydrating state and executing configured server-side tools. It sends model input to vLLM for GPU token generation. Tokens return to the server, which streams response events across the API to Codex. Use the OpenAI row as a map of responsibilities, then point to the named server and engine in the open source row. The server matters because a harness can make one request while the server recovers saved context and runs more than one model call around a server-owned tool. For local tools like the shell, Codex still runs the tool and sends its result. The saved-response and MCP examples later show these two responsibilities separately.",
       0.5
-    ],
-    [
-      "01 / HOW THE STACK WORKS",
-      "Today’s agenda",
-      "One Codex task, from the first prompt to the GPU work underneath.",
-      {
-        "talkList": [
-          [
-            "The task",
-            "Follow a fix through Codex",
-            "See how a cents-to-dollars mismatch changes an underwriting score, then verify the patch."
-          ],
-          [
-            "The server",
-            "See what Agentic API owns",
-            "Follow conversation history and tool results through the Responses API."
-          ],
-          [
-            "The GPUs",
-            "Trace the workload into production",
-            "See how repeated context, prefill and decode, and routing affect model serving."
-          ]
-        ]
-      },
-      "Spend 30 seconds on the route. We start with the layers, follow one real Codex run through the Money Bug and its original tests, then use the same task to motivate state, tool ownership, and GPU serving. Attendees will leave with three checks they can apply to their own harness and inference stack.",
-      0.5,
-      []
     ],
     [
       "01 / HOW THE STACK WORKS",
@@ -4563,7 +4563,7 @@ function stackDiagram({layers, stacks, why}) {
  </section>`;
 }
 function openStackPath(activeLayer, animated = false) {
- const {layers, stacks} = slides[2][3].stackDiagram;
+ const {layers, stacks} = slides.find(([, , , slide]) => slide.stackDiagram)[3].stackDiagram;
  const [label, names] = stacks[1];
  const scopeLabels = {harness:'Harness', api:'Responses API', server:'CPU serving', engine:'GPU inference'};
  const scopes = layers.map(([kind]) => `<span class="stack-scope" id="stack-layer-${kind}">${scopeLabels[kind]}</span>`);
@@ -5061,7 +5061,7 @@ function renderCover(slide, event, title, summary) {
      <p class="cover-event">${esc(event)}</p>
      <h1><span class="cover-topic">${topic}</span> <span class="cover-title-detail">${esc(detail)}</span></h1>
      <p class="cover-summary">${esc(summary)}</p>
-     <p class="cover-speaker"><strong>Francisco Javier Arceo</strong><span>Forward Deployed Engineer, Baseten</span></p>
+     <p class="cover-speaker"><strong>Francisco Javier Arceo</strong><span>Forward Deployed Engineer, Baseten</span><span>vLLM Agentic API Maintainer · vLLM Contributor</span></p>
    </div>
    <a class="cover-demo-qr" href="https://franciscojavierarceo.dev/presentations/qcon-agentic-inference/qcon-lab/index.html#recorded" target="_blank" rel="noopener noreferrer">
      <img src="qcon-demos/demo-qr.png" alt="">
