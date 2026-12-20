@@ -42,6 +42,15 @@ export default function Home({ posts }) {
     <Layout>
       <Bio className="mb-16" />
       <SEO title={siteMetadata.title} description={siteMetadata.description}/>
+      <aside className="mb-12 pt-5 border-t retro-rule" aria-label="Pocket arcade">
+        <p className="mb-2 eyebrow">Pocket arcade</p>
+        <a className="post-link font-semibold" href="/arcade/hello-orbit.html">
+          Play Hello, Orbit! →
+        </a>
+        <p className="mt-1 text-base" style={{color: 'var(--muted)'}}>
+          A 20-second game about sending a little hello into space.
+        </p>
+      </aside>
       <section
         className="pt-8 mb-16 border-t retro-rule"
         aria-labelledby="open-source"
